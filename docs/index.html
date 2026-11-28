@@ -176,7 +176,7 @@
     <section id="live-demo">
       <h2>Product Showcase (Prototype / Live App / 2-Min Video)</h2>
       <p>
-        <strong>Current Status:</strong> Build 4: Live on Render, output quality tested and improved (<a href="#eval">scorecard below</a>)<br />
+        <strong>Current Status:</strong> Build 4: Live on Render, output quality tested and improved, new UI (<a href="#eval">scorecard below</a>)<br />
         <strong>Live app:</strong> <a href="https://jl7969-hiregrounds.onrender.com" onclick="window.posthog && posthog.capture('clicked_open_live_app')">jl7969-hiregrounds.onrender.com</a> (works on phones; on the free plan, the first visit after a quiet period can take up to a minute to wake up)<br />
         <strong>Demo:</strong> Set up my profile once on its own page, then on the prep page choose my resume for this chat, add the contact and their LinkedIn PDF, pick a tone, and generate prep with a real Claude call. Save people in the Chat tracker. The screenshots below are from local runs with fictional sample data.
       </p>
@@ -396,11 +396,11 @@
         <h3>Build 4 · Test.py: Choose Track A or Track B (Due Nov 30)</h3>
         <ul>
           <li><strong>Chosen track:</strong> A: a 10-case output-quality eval (5 normal, 3 messy, 2 adversarial) and one outside target-user review.</li>
-          <li><strong>What shipped:</strong> a 5-rule rubric from my own standards for good prep, a 10-case test set with fictional people, and a script that runs every case against the app and counts double questions, thank-yous, and email length. Before score: 77/100. I then added Target roles, Career goal, and What I want to learn fields, plus intro and question rules in the prompt, and re-ran the same 10 cases: 96/100, with double questions down from 30 of 50 to 0. Also new and live: the Hire Grounds logo (a coffee mug with three trending-up arrows), Title Case section titles, and the Lora font. Details in the <a href="#eval">eval section</a>.</li>
+          <li><strong>What shipped:</strong> a 5-rule rubric from my own standards for good prep, a 10-case test set with fictional people, and a script that runs every case against the app and counts double questions, thank-yous, and email length. Before score: 77/100. I then added Target roles, Career goal, and What I want to learn fields, plus intro and question rules in the prompt, and re-ran the same 10 cases: 96/100, with double questions down from 30 of 50 to 0. Also new and live: the Hire Grounds logo (a coffee mug with three trending-up arrows), Title Case section titles, the Lora font at a 25% larger size, and a UI redesign: a navy top bar, purple accents, light-blue inputs, Upcoming / Follow-Up Due / Met counts with an Up Next list from the tracker, and the form and results side by side on wide screens. Details in the <a href="#eval">eval section</a>.</li>
           <li><strong>Lessons:</strong> writing the rubric forced me to say what "good" means, and the scores showed a problem I hadn't noticed: the output was accurate but often asked two questions at once. I also learned a rubric has to be precise: my first reading of the question rule ("every question covers role, advice, and company") scored 0/20, and the rule I actually meant ("the 5 together") scored 19/20, so I rescored the before run with the same rule before comparing.</li>
           <li><strong>What broke / changed in PRD:</strong> the app had no place for my goal or what I want to learn, so the intros could only include them by luck; PRD v4 adds those fields and the output rules above. Generic questions still appear when the contact's background is thin. The new app font needed a change to the app's content security policy before the browser would load them.</li>
           <li><strong>Outside review:</strong> [Pending: reviewer's reaction and any changes]</li>
-          <li><strong>Cost & time this week:</strong> ~$2.10 · [0] hours (two 10-case eval runs with Claude Opus 5.5 on Nov 26: about $0.90 before and $1.20 after)</li>
+          <li><strong>Cost & time this week:</strong> ~$2.10 · 4.5 hours (two 10-case eval runs with Claude Opus 5.5 on Nov 26: about $0.90 before and $1.20 after)</li>
         </ul>
       </div>
 
