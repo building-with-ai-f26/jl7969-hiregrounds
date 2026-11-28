@@ -52,8 +52,16 @@
         <a class="button primary" href="/profile">Set up your profile</a>
       </div>
       <p class="welcome" id="from-tracker" hidden></p>
-      <form id="contact-form">
+      <form id="contact-form" novalidate>
         <input type="hidden" id="chat-id" value="">
+        <ol class="stepper" aria-label="Prep steps">
+          <li><button type="button" class="stepper-item" data-go="1" aria-current="step"><span class="stepper-num">1</span>Who</button></li>
+          <li><button type="button" class="stepper-item" data-go="2"><span class="stepper-num">2</span>Context</button></li>
+          <li><button type="button" class="stepper-item" data-go="3"><span class="stepper-num">3</span>Tone &amp; Generate</button></li>
+        </ol>
+
+        <fieldset class="form-step" data-step="1">
+        <legend class="step-title">Who you're meeting</legend>
         <div class="label-row">
           <label for="resume-select">Your resume for this chat</label>
           <a class="text-link" href="/profile">Edit your profile</a>
@@ -84,13 +92,28 @@
             <button type="button" class="link-button" id="their-linkedin-remove">Remove their LinkedIn PDF</button>
           </div>
         </div>
-        <label>Past experience <textarea name="pastExperience" rows="4"></textarea></label>
+        <div class="step-nav">
+          <button type="button" class="step-next" data-go="2">Next: Context</button>
+        </div>
+        </fieldset>
+
+        <fieldset class="form-step" data-step="2" hidden>
+        <legend class="step-title">What you know and want to learn</legend>
+        <label>Past experience <span class="hint">Their career path, from their LinkedIn or your notes.</span><textarea name="pastExperience" rows="5"></textarea></label>
         <label>How you're connected <textarea name="connection" rows="2"></textarea></label>
         <label>What I want to learn from them
           <span class="hint">One or two things you'd like their take on. Your intros will mention it.</span>
           <textarea name="wantToLearn" rows="2" maxlength="500" placeholder="How they moved from consulting into product, and what skills they built first"></textarea>
         </label>
         <label>Anything else <textarea name="notes" rows="2"></textarea></label>
+        <div class="step-nav">
+          <button type="button" class="secondary step-back" data-go="1">Back</button>
+          <button type="button" class="step-next" data-go="3">Next: Tone</button>
+        </div>
+        </fieldset>
+
+        <fieldset class="form-step" data-step="3" hidden>
+        <legend class="step-title">Tone, then generate</legend>
         <div class="tone-field">
           <label for="tone">Tone for your intros
             <span class="hint">Pick up to 3, or type your own (separate tones with commas). Leave it blank for Professional.</span>
@@ -105,9 +128,11 @@
           </div>
         </div>
         <div class="actions">
+          <button type="button" class="secondary step-back" data-go="2">Back</button>
           <button type="submit" id="generate">Generate prep</button>
-          <p class="message" id="generate-message" role="status"></p>
         </div>
+        </fieldset>
+        <p class="message" id="generate-message" role="status"></p>
       </form>
     </section>
 
@@ -133,6 +158,7 @@
         <span class="overlap-label">Overlap Check</span>
         <p id="overlap" class="ph-no-capture"></p>
       </div>
+      <div class="result-tabs" id="result-tabs" role="tablist" aria-label="Your prep sections"></div>
       <div id="cards"></div>
       <div class="tracker-cta" id="tracker-cta" hidden>
         <p id="tracker-cta-text">Keep track of this person: save them to your coffee chat tracker.</p>

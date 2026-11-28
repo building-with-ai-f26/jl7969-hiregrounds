@@ -122,14 +122,92 @@ function showToneFeedback(feedback) {
   $('tone-feedback').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
+// ---------- Form steps: Who, Context, Tone & Generate ----------
+
+let currentStep = 1;
+const stepOneFields = () => ['name', 'role', 'company'].map((n) => $('contact-form').elements[n]);
+
+function goToStep(step, { focus = true } = {}) {
+  currentStep = step;
+  for (const fs of document.querySelectorAll('.form-step')) fs.hidden = Number(fs.dataset.step) !== step;
+  for (const item of document.querySelectorAll('.stepper-item')) {
+    const n = Number(item.dataset.go);
+    if (n === step) item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current');
+    item.classList.toggle('done', n < step);
+  }
+  if (focus) {
+    const first = document.querySelector(`.form-step[data-step="${step}"]`).querySelector('input:not([type=hidden]), textarea, select');
+    if (first) first.focus({ preventScroll: true });
+    $('contact-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+// Moving past step 1 needs the person's name, role, and company.
+function stepOneValid() {
+  const missing = stepOneFields().find((f) => !f.value.trim());
+  if (!missing) return true;
+  goToStep(1, { focus: false });
+  missing.reportValidity();
+  missing.focus();
+  return false;
+}
+
+for (const control of document.querySelectorAll('[data-go]')) {
+  control.addEventListener('click', () => {
+    const target = Number(control.dataset.go);
+    if (target > 1 && currentStep === 1 && !stepOneValid()) return;
+    goToStep(target);
+    track('prep step viewed', { step: target });
+  });
+}
+
 // ---------- Results ----------
+
+function selectTab(index, { focus = false } = {}) {
+  const tabs = [...$('result-tabs').children];
+  tabs.forEach((tab, i) => {
+    const on = i === index;
+    tab.setAttribute('aria-selected', String(on));
+    tab.tabIndex = on ? 0 : -1;
+    $(tab.getAttribute('aria-controls')).hidden = !on;
+  });
+  if (focus && tabs[index]) tabs[index].focus();
+}
+
+// Left and right arrow keys move between tabs.
+$('result-tabs').addEventListener('keydown', (event) => {
+  const tabs = [...$('result-tabs').children];
+  const i = tabs.indexOf(document.activeElement);
+  if (i < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+  event.preventDefault();
+  const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
+    : (i + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+  selectTab(next, { focus: true });
+});
 
 const segmentsText = (segments) => segments.map((s) => s.text).join('');
 
-function addCard({ title, text, list, segments, legend, note, noteIsError }) {
+function addCard({ title, tab, text, list, segments, legend, note, noteIsError }) {
   if (segments) text = segmentsText(segments);
+  const index = $('result-tabs').children.length;
   const card = document.createElement('article');
   card.className = 'card';
+  card.id = `result-panel-${index}`;
+  card.setAttribute('role', 'tabpanel');
+  card.setAttribute('aria-labelledby', `result-tab-${index}`);
+
+  const tabButton = document.createElement('button');
+  tabButton.type = 'button';
+  tabButton.className = 'result-tab';
+  tabButton.id = `result-tab-${index}`;
+  tabButton.setAttribute('role', 'tab');
+  tabButton.setAttribute('aria-controls', card.id);
+  tabButton.textContent = tab || title;
+  tabButton.addEventListener('click', () => {
+    selectTab(index);
+    track('result tab viewed', { section: title });
+  });
+  $('result-tabs').append(tabButton);
 
   const head = document.createElement('div');
   head.className = 'card-head';
@@ -204,6 +282,10 @@ function addCard({ title, text, list, segments, legend, note, noteIsError }) {
 
 $('contact-form').addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (!stepOneValid()) {
+    setMessage($('generate-message'), "Add the person's name, role, and company first.", true);
+    return;
+  }
   // Re-read the profile in case it was set up in another tab, keeping the resume picked here.
   const picked = $('resume-select').value;
   renderResumeSelect(loadProfile());
@@ -252,15 +334,17 @@ $('contact-form').addEventListener('submit', async (event) => {
     }
     $('overlap').textContent = result.overlap_assessment;
     $('cards').replaceChildren();
+    $('result-tabs').replaceChildren();
     addCard({
       title: 'Outreach Email',
+      tab: 'Email',
       text: result.outreach_email,
       note: result.email_over_limit
         ? `${result.email_words} words, which is over the 120-word limit. Trim before sending.`
         : `${result.email_words} words`,
       noteIsError: result.email_over_limit,
     });
-    addCard({ title: '5 Questions to Ask', list: result.questions });
+    addCard({ title: '5 Questions to Ask', tab: 'Questions', list: result.questions });
     const legendFor = (segments) => {
       const count = segments.filter((s) => s.added).length;
       const base = `Tone: ${result.tone}. `;
@@ -268,8 +352,9 @@ $('contact-form').addEventListener('submit', async (event) => {
         ? `${base}Highlighted text was added for tone or flow. It isn't a fact from your resume, stories, or LinkedIn. The AI labels these, so give it a quick read.`
         : `${base}No added phrases were flagged. The AI labels these, so give it a quick read.`;
     };
-    addCard({ title: 'Tell Me About Yourself: 1 Minute', segments: result.tmay_1min, legend: legendFor(result.tmay_1min) });
-    addCard({ title: 'Tell Me About Yourself: 2 Minutes', segments: result.tmay_2min, legend: legendFor(result.tmay_2min) });
+    addCard({ title: 'Tell Me About Yourself: 1 Minute', tab: '1-Min Intro', segments: result.tmay_1min, legend: legendFor(result.tmay_1min) });
+    addCard({ title: 'Tell Me About Yourself: 2 Minutes', tab: '2-Min Intro', segments: result.tmay_2min, legend: legendFor(result.tmay_2min) });
+    selectTab(0);
     $('results').hidden = false;
     $('output-placeholder').hidden = true;
     showTrackerCta();
