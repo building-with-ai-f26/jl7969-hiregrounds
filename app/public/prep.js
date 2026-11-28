@@ -242,6 +242,7 @@ $('contact-form').addEventListener('submit', async (event) => {
     addCard({ title: 'Tell Me About Yourself: 1 Minute', segments: result.tmay_1min, legend: legendFor(result.tmay_1min) });
     addCard({ title: 'Tell Me About Yourself: 2 Minutes', segments: result.tmay_2min, legend: legendFor(result.tmay_2min) });
     $('results').hidden = false;
+    $('output-placeholder').hidden = true;
     showTrackerCta();
     setMessage($('generate-message'), '');
     track('prep generated', {
@@ -333,6 +334,36 @@ $('add-to-tracker').addEventListener('click', () => {
   }
 });
 
+// ---------- Tracker summary: counts and who's up next ----------
+
+function renderTrackerSummary() {
+  let chats = [];
+  try { chats = loadChats(); } catch { /* the page still works without the tracker */ }
+  $('prep-upcoming').textContent = chats.filter(isUpcoming).length;
+  $('prep-followups').textContent = chats.filter(needsFollowUp).length;
+  $('prep-met').textContent = chats.filter(hasMet).length;
+
+  const upcoming = chats.filter(isUpcoming).sort((a, b) => a.nextChatDate.localeCompare(b.nextChatDate));
+  const followUps = chats.filter((c) => !isUpcoming(c) && needsFollowUp(c));
+  const next = [...upcoming.map((c) => [c, `Chat ${dayLabel(c.nextChatDate)}`]), ...followUps.map((c) => [c, 'Follow-up due'])].slice(0, 4);
+  $('up-next').hidden = !next.length;
+  $('up-next-list').replaceChildren(...next.map(([c, when]) => {
+    const li = document.createElement('li');
+    const who = document.createElement('span');
+    who.className = 'up-next-who';
+    who.textContent = [c.name, c.company].filter(Boolean).join(' · ');
+    const meta = document.createElement('span');
+    meta.className = 'up-next-when';
+    meta.textContent = when;
+    const link = document.createElement('a');
+    link.className = 'text-link';
+    link.href = `/?chat=${encodeURIComponent(c.id)}`;
+    link.textContent = 'Prep';
+    li.append(who, meta, link);
+    return li;
+  }));
+}
+
 // ---------- Start ----------
 
 // New users set up their profile first. Your profile is read from this browser.
@@ -343,6 +374,7 @@ importLocalDataOnce().then(() => {
     return;
   }
   renderResumeSelect(loaded);
+  renderTrackerSummary();
   const chatId = new URLSearchParams(location.search).get('chat');
   if (chatId) prefillFromTracker(chatId);
 });

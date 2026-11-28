@@ -34,7 +34,14 @@
       <p>Get an outreach email, five questions, and a tailored intro, built only from what's true about you and the person you're meeting.</p>
     </section>
 
-    <section class="panel">
+    <section class="tracker-strip" aria-label="Your coffee chats">
+      <a class="strip-stat" href="/chats"><span class="stat-number" id="prep-upcoming">0</span><span class="stat-name">Upcoming</span></a>
+      <a class="strip-stat" href="/chats"><span class="stat-number" id="prep-followups">0</span><span class="stat-name">Follow-Up Due</span></a>
+      <a class="strip-stat" href="/chats"><span class="stat-number" id="prep-met">0</span><span class="stat-name">Met</span></a>
+    </section>
+
+    <div class="workspace">
+    <section class="panel workspace-input">
       <div class="panel-head">
         <span class="step" aria-hidden="true">1</span>
         <h2 class="panel-title">Who Are You Meeting?</h2>
@@ -99,6 +106,19 @@
       </form>
     </section>
 
+    <div class="workspace-output">
+    <section class="panel output-placeholder" id="output-placeholder">
+      <div class="panel-head">
+        <span class="step" aria-hidden="true">2</span>
+        <h2 class="panel-title">Your Prep</h2>
+      </div>
+      <p class="hint">Fill in who you're meeting and click Generate prep. Your outreach email, 5 questions, and intros will show up here.</p>
+      <div class="up-next" id="up-next" hidden>
+        <h3>Up Next From Your Tracker</h3>
+        <ul id="up-next-list" class="ph-no-capture"></ul>
+      </div>
+    </section>
+
     <section id="results" hidden>
       <div class="panel-head">
         <span class="step" aria-hidden="true">2</span>
@@ -115,6 +135,8 @@
         <a class="text-link" id="open-in-tracker" href="/chats" hidden>Open in your tracker</a>
       </div>
     </section>
+    </div>
+    </div>
   </main>
   <footer class="site-footer">
     <p>Hire Grounds records usage with PostHog (pageviews, clicks, and session replays) to improve the app. Everything you type and everything generated is masked in recordings.</p>

@@ -3,24 +3,12 @@ let chats = [];
 let statuses = [];
 let editingChatId = null; // person being edited, or null when adding
 
-// Dates are stored as YYYY-MM-DD calendar days; compare and show them in local time.
-const todayKey = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
-const dayLabel = (key) => {
-  const [y, m, d] = key.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: y === new Date().getFullYear() ? undefined : 'numeric' });
-};
 const slug = (status) => status.toLowerCase().replace(/[^a-z]+/g, '-');
-
-const isUpcoming = (c) => c.status !== 'Completed' && Boolean(c.nextChatDate) && c.nextChatDate >= todayKey();
-const needsFollowUp = (c) => c.status === 'Follow-up needed' || (Boolean(c.followUpDate) && c.followUpDate <= todayKey() && c.status !== 'Completed');
 
 function render() {
   $('stat-upcoming').textContent = chats.filter(isUpcoming).length;
   $('stat-followups').textContent = chats.filter(needsFollowUp).length;
-  $('stat-completed').textContent = chats.filter((c) => c.status === 'Completed' || c.lastChatDate).length;
+  $('stat-completed').textContent = chats.filter(hasMet).length;
   $('stat-total').textContent = chats.length;
 
   const query = $('search').value.trim().toLowerCase();

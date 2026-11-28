@@ -203,6 +203,23 @@ async function importLocalDataOnce() {
   return imported;
 }
 
+// ---------- Tracker dates and groups (used by the tracker and the prep page) ----------
+
+// Dates are stored as YYYY-MM-DD calendar days; compare and show them in local time.
+const todayKey = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const dayLabel = (key) => {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: y === new Date().getFullYear() ? undefined : 'numeric' });
+};
+
+// Upcoming: a future chat date. Follow-up: marked as needed, or the follow-up date has arrived. Met: completed or has a last-chat date.
+const isUpcoming = (c) => c.status !== 'Completed' && Boolean(c.nextChatDate) && c.nextChatDate >= todayKey();
+const needsFollowUp = (c) => c.status === 'Follow-up needed' || (Boolean(c.followUpDate) && c.followUpDate <= todayKey() && c.status !== 'Completed');
+const hasMet = (c) => c.status === 'Completed' || Boolean(c.lastChatDate);
+
 // Marks the current page in the header navigation.
 for (const link of document.querySelectorAll('.site-nav a')) {
   if (link.dataset.page === document.body.dataset.page) link.setAttribute('aria-current', 'page');
