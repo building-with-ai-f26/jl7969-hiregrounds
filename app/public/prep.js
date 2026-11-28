@@ -6,7 +6,29 @@ wireOpenButton($('their-linkedin-url'), $('open-their-linkedin'));
 function renderResumeSelect(next) {
   profile = next;
   const select = $('resume-select');
-  select.replaceChildren(...profile.resumes.map((r) => new Option(r.name, r.id, false, r.id === profile.activeResumeId)));
+  select.replaceChildren(...(profile.resumes.length
+    ? profile.resumes.map((r) => new Option(r.name, r.id, false, r.id === profile.activeResumeId))
+    : [new Option('No resume saved yet', '', true, true)]));
+  select.disabled = !profile.resumes.length;
+  renderProfileWarning();
+}
+
+// Generating needs the student's own resume and some personal info (target roles, career goal, or stories).
+function profileGaps(p) {
+  const gaps = [];
+  if (!p || !p.resumes.length) gaps.push('a resume');
+  if (!p || ![p.targetRoles, p.careerGoal, p.personalStories].some((v) => String(v || '').trim())) {
+    gaps.push('some personal info (target roles, career goal, or personal stories)');
+  }
+  return gaps;
+}
+
+function renderProfileWarning() {
+  const gaps = profileGaps(profile);
+  $('profile-warning').hidden = !gaps.length;
+  $('profile-warning-text').textContent = gaps.length
+    ? `Hire Grounds builds your prep only from what's true about you, so your profile needs ${gaps.join(' and ')}. You can fill in who you're meeting now, but you can't generate until your profile is set up.`
+    : '';
 }
 
 // ---------- Their LinkedIn PDF ----------
@@ -182,8 +204,15 @@ function addCard({ title, text, list, segments, legend, note, noteIsError }) {
 
 $('contact-form').addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (!profile || !profile.resumes.length) {
-    location.href = '/profile?setup=1';
+  // Re-read the profile in case it was set up in another tab, keeping the resume picked here.
+  const picked = $('resume-select').value;
+  renderResumeSelect(loadProfile());
+  if (picked && profile.resumes.some((r) => r.id === picked)) $('resume-select').value = picked;
+  const gaps = profileGaps(profile);
+  if (gaps.length) {
+    setMessage($('generate-message'), `Add ${gaps.join(' and ')} on Your Profile first.`, true);
+    $('profile-warning').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    track('prep blocked', { missing_resume: !profile.resumes.length, missing_personal_info: gaps.length > (profile.resumes.length ? 0 : 1) });
     return;
   }
   if (toneItems().length > maxTones) {
@@ -366,14 +395,10 @@ function renderTrackerSummary() {
 
 // ---------- Start ----------
 
-// New users set up their profile first. Your profile is read from this browser.
+// Prep opens for everyone. Without a resume and personal info, it shows a warning and won't generate.
+// Your profile is read from this browser.
 importLocalDataOnce().then(() => {
-  const loaded = loadProfile();
-  if (!loaded.resumes.length) {
-    location.replace('/profile?setup=1');
-    return;
-  }
-  renderResumeSelect(loaded);
+  renderResumeSelect(loadProfile());
   renderTrackerSummary();
   const chatId = new URLSearchParams(location.search).get('chat');
   if (chatId) prefillFromTracker(chatId);

@@ -56,7 +56,7 @@ body {
   margin: 0 auto;
   padding: 14px 16px;
 }
-.brand { display: flex; align-items: center; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 12px; }
 .brand-mark {
   width: 22px;
   height: 22px;
@@ -64,9 +64,9 @@ body {
   background: linear-gradient(135deg, #a06a43, var(--accent) 55%, #4a2a16);
   box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.18);
 }
-.brand-name { font-weight: 700; letter-spacing: -0.01em; }
+.brand-name { font-size: 1.22rem; font-weight: 700; letter-spacing: -0.01em; }
 a.brand { color: inherit; text-decoration: none; }
-.brand-logo { display: block; width: 28px; height: 28px; border-radius: 7px; }
+.brand-logo { display: block; width: 36px; height: 36px; border-radius: 9px; }
 
 /* Page navigation */
 .site-nav { display: flex; gap: 4px; }
@@ -590,3 +590,15 @@ label.checkbox input { width: auto; margin: 0; }
   .strip-stat { flex-direction: column; gap: 0; padding: 10px 12px; }
   .strip-stat .stat-name { font-size: 0.75rem; }
 }
+
+/* Prep page: warning when your profile isn't set up yet */
+.profile-warning {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid #f3c99b;
+  border-left: 3px solid #d97706;
+  border-radius: 10px;
+  background: #fff7ed;
+}
+.profile-warning p { margin: 0 0 10px; color: var(--ink-2); font-size: 0.9rem; }
+.profile-warning .profile-warning-title { margin-bottom: 4px; font-weight: 700; color: #9a3412; }
