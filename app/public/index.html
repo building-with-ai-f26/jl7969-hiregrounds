@@ -31,7 +31,7 @@
   <main>
     <section class="hero">
       <h1>Walk into every coffee chat prepared.</h1>
-      <p>Get an outreach email, five questions, and a tailored intro, built only from what's true about you and the person you're meeting.</p>
+      <p>Your outreach email, 5 questions, and intros, built only from real facts about you and them.</p>
     </section>
 
     <section class="tracker-strip" aria-label="Your coffee chats">
@@ -47,9 +47,12 @@
         <h2 class="panel-title">Who Are You Meeting?</h2>
       </div>
       <div class="profile-warning" id="profile-warning" role="alert" hidden>
-        <p class="profile-warning-title">Add your own info before you generate</p>
-        <p id="profile-warning-text"></p>
-        <a class="button primary" href="/profile">Set up your profile</a>
+        <p class="profile-warning-title" id="profile-warning-title">Add your own info before you generate</p>
+        <span class="info-tip">
+          <button type="button" class="info-icon" aria-label="Why is this needed?" aria-describedby="profile-warning-text">i</button>
+          <span class="info-tip-text" id="profile-warning-text" role="tooltip"></span>
+        </span>
+        <a class="button primary small-link" href="/profile">Set up your profile</a>
       </div>
       <p class="welcome" id="from-tracker" hidden></p>
       <form id="contact-form" novalidate>

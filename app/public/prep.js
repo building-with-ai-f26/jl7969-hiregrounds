@@ -26,6 +26,9 @@ function profileGaps(p) {
 function renderProfileWarning() {
   const gaps = profileGaps(profile);
   $('profile-warning').hidden = !gaps.length;
+  const short = [!profile || !profile.resumes.length ? 'a resume' : '', gaps.length > (profile && profile.resumes.length ? 0 : 1) ? 'personal info' : '']
+    .filter(Boolean).join(' and ');
+  $('profile-warning-title').textContent = gaps.length ? `Add ${short} to your profile first` : '';
   $('profile-warning-text').textContent = gaps.length
     ? `Hire Grounds builds your prep only from what's true about you, so your profile needs ${gaps.join(' and ')}. You can fill in who you're meeting now, but you can't generate until your profile is set up.`
     : '';
@@ -121,6 +124,14 @@ function showToneFeedback(feedback) {
   $('tone-feedback').hidden = false;
   $('tone-feedback').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
+
+// Tapping the "i" icon shows or hides the explanation (hover and keyboard focus also show it).
+document.querySelector('.info-icon').addEventListener('click', (event) => {
+  event.currentTarget.parentElement.classList.toggle('open');
+});
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.info-tip')) document.querySelector('.info-tip').classList.remove('open');
+});
 
 // ---------- Form steps: Who, Context, Tone & Generate ----------
 
