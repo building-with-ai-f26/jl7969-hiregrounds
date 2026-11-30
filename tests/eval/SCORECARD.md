@@ -75,4 +75,4 @@ In this version the student's goal, target roles, and learning topic had no fiel
 
 ## Outside review
 
-Pending: an MBA student outside the class reviews the after outputs.
+An MBA student outside the class tried the improved app with bare-bones info of their own. They found the navigation intuitive and the suggestions "very spot on," with generation taking about 30 seconds. They asked for a thank-you email generator after the chat and sign-in to store their data; both are planned for Build 5.

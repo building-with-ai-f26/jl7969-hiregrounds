@@ -18,12 +18,13 @@ Last updated: Nov 26, 2026.
 
 ## Planned for Build 5 (with the cloud deployment)
 
-- [ ] **Login page and accounts**
+- [ ] **Login page and accounts** (also requested by the Build 4 outside reviewer)
   - [ ] Sign-up and sign-in page, so each person's profile and resumes are remembered and private
   - [ ] Secure password storage (hashed, never stored in plain text) and protected sessions
   - [ ] Keep each user's resumes, stories, and LinkedIn data separate on the server
   - [ ] Move each user's browser-saved profile and tracker into their account
   - [ ] Update the privacy notes, AGENTS.md, and PRD once data lives on a server
+- [ ] **Thank-you email (requested by the Build 4 outside reviewer):** after a chat, draft a thank-you email from the prep plus the student's notes on what was discussed. Same fact rules: only what's true and what was actually said; under 120 words. Reachable from the tracker (status Completed) and from the prep results.
 - [ ] **Job application helper (resume and cover letter):** paste a job description and get tailored resume bullets and a cover letter. Rules: never invent anything that wasn't provided, and align with the job description's verbs and company values. Show where each bullet came from, list the job's requirements the resume doesn't cover, and highlight anything added for tone.
 
 ## Ideas and follow-ups

@@ -284,7 +284,12 @@
       </div>
 
       <h3>Outside Review</h3>
-      <p>[Pending: an MBA student outside the class reviews the improved outputs. Their reaction and any changes go here.]</p>
+      <p>An MBA student outside the class tried the improved app with their own bare-bones info:</p>
+      <ul>
+        <li><strong>What worked:</strong> the navigation felt intuitive, and even with minimal input the suggestions were "very spot on." Generating took about 30 seconds, which they found acceptable.</li>
+        <li><strong>What they asked for:</strong> a place to generate a <strong>thank-you email</strong> after the chat, and <strong>sign-in</strong> so their data is stored and follows them.</li>
+        <li><strong>What changes:</strong> both are now in the Build 5 plan. The thank-you email will follow the same fact rules (only what was discussed and what's true), drafted from the prep and the student's notes after the chat. Sign-in was already planned and is now confirmed by a real user.</li>
+      </ul>
     </section>
 
     <!-- LIVING PRD (Updated every week!) -->
@@ -399,8 +404,8 @@
           <li><strong>What shipped:</strong> a 5-rule rubric from my own standards for good prep, a 10-case test set with fictional people, and a script that runs every case against the app and counts double questions, thank-yous, and email length. Before score: 77/100. I then added Target roles, Career goal, and What I want to learn fields, plus intro and question rules in the prompt, and re-ran the same 10 cases: 96/100, with double questions down from 30 of 50 to 0. Also new and live: the Hire Grounds logo (a coffee mug with three trending-up arrows), Title Case section titles, the Lora font at a 25% larger size, and a UI redesign: a navy top bar, purple accents, light-blue inputs, Upcoming / Follow-Up Due / Met counts with an Up Next list from the tracker, and the form and results side by side on wide screens. Details in the <a href="#eval">eval section</a>.</li>
           <li><strong>Lessons:</strong> writing the rubric forced me to say what "good" means, and the scores showed a problem I hadn't noticed: the output was accurate but often asked two questions at once. I also learned a rubric has to be precise: my first reading of the question rule ("every question covers role, advice, and company") scored 0/20, and the rule I actually meant ("the 5 together") scored 19/20, so I rescored the before run with the same rule before comparing.</li>
           <li><strong>What broke / changed in PRD:</strong> the app had no place for my goal or what I want to learn, so the intros could only include them by luck; PRD v4 adds those fields and the output rules above. Generic questions still appear when the contact's background is thin. The new app font needed a change to the app's content security policy before the browser would load them.</li>
-          <li><strong>Outside review:</strong> [Pending: reviewer's reaction and any changes]</li>
-          <li><strong>Cost & time this week:</strong> ~$2.10 · 5.25 hours (two 10-case eval runs with Claude Opus 5.5 on Nov 26: about $0.90 before and $1.20 after)</li>
+          <li><strong>Outside review:</strong> an MBA student outside the class found the navigation intuitive and the output "very spot on" from bare-bones input, at about 30 seconds per run. They asked for a thank-you email generator and sign-in to store data; both are now planned for Build 5.</li>
+          <li><strong>Cost & time this week:</strong> ~$2.10 · 5.75 hours (two 10-case eval runs with Claude Opus 5.5 on Nov 26: about $0.90 before and $1.20 after)</li>
         </ul>
       </div>
 
