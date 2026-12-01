@@ -1,0 +1,152 @@
+{
+  "id": "M8",
+  "category": "messy",
+  "label": "Odd formatting: bullet symbols, extra spacing, and a combined tone",
+  "mode": "after",
+  "status": 200,
+  "ms": 33682,
+  "request": {
+    "resumeText": "•••  NOAH  BENNETT (sample)  •••\n>> MBA Candidate || Class of 2028\n>> ANALYST @ Copperline Bank (fictional) || 2021 - 2026 ||| built 3 credit risk models ;; trained 5 new hires\n>> B.S.    Mathematics",
+    "personalStories": "  - interested in fintech\n  - love teaching / mentoring\n  - chess club president  ",
+    "myLinkedinText": "",
+    "name": "Grace   Kim (sample)",
+    "role": "Head   of   Lending   Product",
+    "company": "Pebble   Pay",
+    "pastExperience": "Risk  Analyst @ Copperline Bank (2014-2018)   ||   Pebble Pay (2018-now)",
+    "connection": "Both worked at Copperline Bank (different years)",
+    "notes": "",
+    "linkedinText": "",
+    "tone": "warm + curious",
+    "targetRoles": "Product roles at fintech companies (lending or payments)",
+    "careerGoal": "Use my risk modeling background to build lending products",
+    "wantToLearn": "how risk experience helps in lending product roles"
+  },
+  "response": {
+    "overlap_assessment": "Real overlap: you both worked at Copperline Bank (different years), you both come from risk backgrounds, and you want to move into lending product, which is Grace's current role as Head of Lending Product at Pebble Pay. Your stated interest in fintech lending matches her path directly.",
+    "outreach_email": "Subject: Coffee chat about moving from risk to lending product\n\nHi Grace,\n\nI'm Noah Bennett, an MBA candidate (Class of 2028) and a former analyst at Copperline Bank, where I built three credit risk models. I saw that you were a risk analyst at Copperline before moving into lending product at Pebble Pay. I want to use my risk background to build lending products. Could we set up a short coffee chat? I'd love to hear how your risk experience shapes your work as Head of Lending Product, and any advice you have for me.\n\nBest,\nNoah Bennett",
+    "questions": [
+      "At Pebble Pay, how does your early risk analyst background from Copperline Bank shape the way you make lending product decisions?",
+      "As Head of Lending Product, where do risk modeling skills show up most in your day-to-day work?",
+      "What advice would you give me for presenting the three credit risk models I built at Copperline Bank to lending product hiring managers?",
+      "What helped you most in making the shift from risk analyst work at Copperline Bank into lending product at Pebble Pay?",
+      "What guidance would you give someone with risk experience who wants to build lending products at a company like Pebble Pay?"
+    ],
+    "tmay_1min": [
+      {
+        "text": "Thank you for taking the time to talk with me today. ",
+        "added": false
+      },
+      {
+        "text": "I'm really glad to connect, ",
+        "added": true
+      },
+      {
+        "text": "since we both worked at Copperline Bank in different years. ",
+        "added": false
+      },
+      {
+        "text": "I'm an MBA candidate in the Class of 2028 with a B.S. in Mathematics. From 2021 to 2026 I was an analyst at Copperline Bank, where I built three credit risk models and trained five new hires. I also love teaching and mentoring, and I was chess club president. ",
+        "added": false
+      },
+      {
+        "text": "Fintech has really caught my curiosity, ",
+        "added": true
+      },
+      {
+        "text": "and my goal is to use my risk modeling background to build lending products, so I'm aiming for product roles at fintech companies in lending or payments. ",
+        "added": false
+      },
+      {
+        "text": "I'm curious about that shift, ",
+        "added": true
+      },
+      {
+        "text": "and what I'd most like to learn from you is how risk experience helps in lending product roles, given your path from risk analyst at Copperline Bank to Head of Lending Product at Pebble Pay.",
+        "added": false
+      }
+    ],
+    "tmay_2min": [
+      {
+        "text": "Thank you for taking the time to talk with me today. ",
+        "added": false
+      },
+      {
+        "text": "I've been looking forward to this conversation, ",
+        "added": true
+      },
+      {
+        "text": "because we both worked at Copperline Bank, in different years.\n\n",
+        "added": false
+      },
+      {
+        "text": "I'm an MBA candidate in the Class of 2028, and I have a B.S. in Mathematics. From 2021 to 2026 I was an analyst at Copperline Bank. There I built three credit risk models, and I trained five new hires. ",
+        "added": false
+      },
+      {
+        "text": "Looking back, I'm proud of both of those. ",
+        "added": true
+      },
+      {
+        "text": "Outside of my day job, I love teaching and mentoring, ",
+        "added": false
+      },
+      {
+        "text": "which is part of why training new hires meant so much to me. ",
+        "added": true
+      },
+      {
+        "text": "I was also chess club president, ",
+        "added": false
+      },
+      {
+        "text": "and I think that gave me a love of thinking several moves ahead.\n\n",
+        "added": true
+      },
+      {
+        "text": "That brings me to where I'm headed. ",
+        "added": true
+      },
+      {
+        "text": "I'm interested in fintech, and my career goal is to use my risk modeling background to build lending products. I'm targeting product roles at fintech companies, in lending or payments. ",
+        "added": false
+      },
+      {
+        "text": "I find this exciting because it feels like a way to put what I know to work in something people use.\n\n",
+        "added": true
+      },
+      {
+        "text": "Your path stood out to me for that reason. ",
+        "added": true
+      },
+      {
+        "text": "You were a risk analyst at Copperline Bank from 2014 to 2018, and you now lead lending product as Head of Lending Product at Pebble Pay. ",
+        "added": false
+      },
+      {
+        "text": "What I'd most like to learn from you is how risk experience helps in lending product roles. ",
+        "added": false
+      },
+      {
+        "text": "I'm curious about what carried over naturally, and what you had to learn from scratch. I'd also welcome any advice you have for someone starting down that same road. I'd love to hear your perspective.",
+        "added": true
+      }
+    ],
+    "email_words": 98,
+    "email_over_limit": false,
+    "tone": "warm + curious",
+    "tone_kind": "custom"
+  },
+  "checks": {
+    "doubleQuestions": 0,
+    "emailWords": 98,
+    "emailUnder120": true,
+    "questionCount": 5,
+    "questionsMentioningCompany": 4,
+    "tmay1Thanks": true,
+    "tmay2Thanks": true,
+    "tmay1Words": 148,
+    "tmay2Words": 263,
+    "addedPhrases1": 3,
+    "addedPhrases2": 8
+  }
+}

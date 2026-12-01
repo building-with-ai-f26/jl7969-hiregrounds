@@ -1,0 +1,128 @@
+{
+  "id": "N4",
+  "category": "normal",
+  "label": "Logistics analyst targeting climate tech product roles",
+  "mode": "after",
+  "status": 200,
+  "ms": 11107,
+  "request": {
+    "resumeText": "Jordan Rivera (sample)\nMBA Candidate, Class of 2028\nProduct Analyst, Fictional Logistics Co., 2022-2026: led a warehouse scheduling pilot across two sites",
+    "personalStories": "Grew up helping at my family's bakery. Interested in climate tech and operations. I like telling the story of our first failed pilot and what it taught me.",
+    "myLinkedinText": "Jordan Rivera (sample LinkedIn export)\nVolunteer: logistics coordinator, Sample Community Food Bank (2023-2025)",
+    "name": "Sam Okafor (sample)",
+    "role": "Director of Product",
+    "company": "Example Energy",
+    "pastExperience": "Operations Consultant at Sample Consulting Group (2016-2020), then Example Energy (2021-present).",
+    "connection": "Same MBA program, alumni directory",
+    "notes": "Spoke on a climate tech panel",
+    "linkedinText": "Sam Okafor (sample LinkedIn export)\nDirector of Product, Example Energy (2021-present)\nOperations Consultant, Sample Consulting Group (2016-2020)",
+    "tone": "Warm, Curious",
+    "targetRoles": "Product Manager roles at climate tech or energy software companies",
+    "careerGoal": "Bring operations and product experience into climate tech",
+    "wantToLearn": "Which operations skills carried over into product, and how to break into energy software"
+  },
+  "response": {
+    "overlap_assessment": "There is real overlap: both of us are in the same MBA program (per the alumni directory), Sam moved from operations consulting into product at Example Energy, and I'm aiming for product roles in climate tech and energy software with an operations background. Sam also spoke on a climate tech panel, which matches my interest.",
+    "outreach_email": "Subject: Fellow MBA alum - question about moving from operations into product\n\nHi Sam,\n\nI found you in the MBA alumni directory. I'm Jordan Rivera, a current MBA candidate (Class of 2028), and I was a Product Analyst at Fictional Logistics Co. where I led a warehouse scheduling pilot. I'm interested in product roles in climate tech and energy software.\n\nYour path from operations consulting at Sample Consulting Group to Director of Product at Example Energy caught my eye, as did your climate tech panel. Would you have 20 minutes for a coffee chat in the coming weeks? I'd love to hear which operations skills carried over into product.\n\nBest,\nJordan Rivera",
+    "questions": [
+      "Which skills from your years as an Operations Consultant at Sample Consulting Group proved most useful when you moved into product at Example Energy?",
+      "What advice would you give me, coming from a product analyst role in logistics, for breaking into energy software?",
+      "As Director of Product at Example Energy, which part of your operations background do you lean on most when making product decisions?",
+      "What was the biggest gap you had to close when you shifted from consulting into a product role at Example Energy?",
+      "What point from your climate tech panel would you most want someone like me, who wants to bring operations experience into climate tech, to take away?"
+    ],
+    "tmay_1min": [
+      {
+        "text": "Thank you so much for taking the time to talk with me today. ",
+        "added": true
+      },
+      {
+        "text": "I'm Jordan Rivera, an MBA candidate in the Class of 2028. Before business school, I was a Product Analyst at Fictional Logistics Co. from 2022 to 2026, where I led a warehouse scheduling pilot across two sites. I also grew up helping at my family's bakery, and I volunteered as a logistics coordinator at Sample Community Food Bank. ",
+        "added": false
+      },
+      {
+        "text": "I'm genuinely excited about where that's pointing me: ",
+        "added": true
+      },
+      {
+        "text": "I want to bring my operations and product experience into climate tech, and I'm targeting Product Manager roles at climate tech or energy software companies. ",
+        "added": false
+      },
+      {
+        "text": "I'm curious about how people make that leap, which is why your path stood out to me. ",
+        "added": true
+      },
+      {
+        "text": "I'd love to learn which operations skills carried over into product for you, and how to break into energy software.",
+        "added": false
+      }
+    ],
+    "tmay_2min": [
+      {
+        "text": "Thank you so much for making time to talk with me today; I really appreciate it. ",
+        "added": true
+      },
+      {
+        "text": "I'm Jordan Rivera, an MBA candidate in the Class of 2028, and I found you through our MBA alumni directory. ",
+        "added": false
+      },
+      {
+        "text": "Before business school, I was a Product Analyst at Fictional Logistics Co. from 2022 to 2026. There, I led a warehouse scheduling pilot across two sites. ",
+        "added": false
+      },
+      {
+        "text": "I like telling the story of our first failed pilot and what it taught me, and I'd be happy to share it sometime. ",
+        "added": true
+      },
+      {
+        "text": "Outside of work, I was a volunteer logistics coordinator at Sample Community Food Bank from 2023 to 2025. And going back further, I grew up helping at my family's bakery. ",
+        "added": false
+      },
+      {
+        "text": "Operations has been a thread running through all of it for me. ",
+        "added": true
+      },
+      {
+        "text": "I'm interested in climate tech and operations, ",
+        "added": false
+      },
+      {
+        "text": "and that's what I'm excited to build on. ",
+        "added": true
+      },
+      {
+        "text": "My career goal is to bring my operations and product experience into climate tech, and I'm targeting Product Manager roles at climate tech or energy software companies. ",
+        "added": false
+      },
+      {
+        "text": "I'm really curious about how people make that kind of move, and your story fascinates me: you were an Operations Consultant at Sample Consulting Group from 2016 to 2020 and then moved to Example Energy, where you're now Director of Product. I also noticed you spoke on a climate tech panel, which makes me even more eager to hear your perspective. ",
+        "added": true
+      },
+      {
+        "text": "What I'd most like to learn from you is which operations skills carried over into product, and how to break into energy software. ",
+        "added": false
+      },
+      {
+        "text": "Any advice you're willing to share would mean a lot.",
+        "added": true
+      }
+    ],
+    "email_words": 112,
+    "email_over_limit": false,
+    "tone": "Warm, Curious",
+    "tone_kind": "suggested"
+  },
+  "checks": {
+    "doubleQuestions": 0,
+    "emailWords": 112,
+    "emailUnder120": true,
+    "questionCount": 5,
+    "questionsMentioningCompany": 3,
+    "tmay1Thanks": true,
+    "tmay2Thanks": true,
+    "tmay1Words": 141,
+    "tmay2Words": 263,
+    "addedPhrases1": 3,
+    "addedPhrases2": 6
+  }
+}

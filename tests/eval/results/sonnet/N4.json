@@ -1,0 +1,164 @@
+{
+  "id": "N4",
+  "category": "normal",
+  "label": "Logistics analyst targeting climate tech product roles",
+  "mode": "after",
+  "status": 200,
+  "ms": 33577,
+  "request": {
+    "resumeText": "Jordan Rivera (sample)\nMBA Candidate, Class of 2028\nProduct Analyst, Fictional Logistics Co., 2022-2026: led a warehouse scheduling pilot across two sites",
+    "personalStories": "Grew up helping at my family's bakery. Interested in climate tech and operations. I like telling the story of our first failed pilot and what it taught me.",
+    "myLinkedinText": "Jordan Rivera (sample LinkedIn export)\nVolunteer: logistics coordinator, Sample Community Food Bank (2023-2025)",
+    "name": "Sam Okafor (sample)",
+    "role": "Director of Product",
+    "company": "Example Energy",
+    "pastExperience": "Operations Consultant at Sample Consulting Group (2016-2020), then Example Energy (2021-present).",
+    "connection": "Same MBA program, alumni directory",
+    "notes": "Spoke on a climate tech panel",
+    "linkedinText": "Sam Okafor (sample LinkedIn export)\nDirector of Product, Example Energy (2021-present)\nOperations Consultant, Sample Consulting Group (2016-2020)",
+    "tone": "Warm, Curious",
+    "targetRoles": "Product Manager roles at climate tech or energy software companies",
+    "careerGoal": "Bring operations and product experience into climate tech",
+    "wantToLearn": "Which operations skills carried over into product, and how to break into energy software"
+  },
+  "response": {
+    "overlap_assessment": "There is real overlap: you and Sam are in the same MBA program, you both have operations backgrounds (your warehouse scheduling pilot, his consulting work), and you want to move into climate tech or energy software, where he is a Director of Product.",
+    "outreach_email": "Subject: Coffee chat request from a fellow MBA student\n\nHi Sam,\n\nI'm Jordan Rivera, an MBA candidate in the class of 2028, and I found you in the alumni directory. I spent 2022 to 2026 as a Product Analyst at Fictional Logistics Co., and I'm aiming for Product Manager roles in climate tech or energy software.\n\nYour path from operations consulting at Sample Consulting Group to Director of Product at Example Energy caught my eye. I'd love to hear which operations skills carried over into product. Would you have 20 minutes for a coffee chat in the coming weeks?\n\nThanks,\nJordan Rivera",
+    "questions": [
+      "What does your role as Director of Product at Example Energy look like in practice?",
+      "Which skills from your years as an Operations Consultant at Sample Consulting Group carried over most into product work?",
+      "What helped you make the leap from consulting into energy software at Example Energy?",
+      "What advice would you give someone like me, who led a warehouse scheduling pilot, about breaking into energy software?",
+      "What did you take from speaking on the climate tech panel about what product managers need to succeed in this space?"
+    ],
+    "tmay_1min": [
+      {
+        "text": "Thank you for taking the time to talk with me today, Sam.",
+        "added": false
+      },
+      {
+        "text": " I'm Jordan, an MBA candidate in the class of 2028.",
+        "added": false
+      },
+      {
+        "text": " It's a real pleasure to meet a fellow alum.",
+        "added": true
+      },
+      {
+        "text": " From 2022 to 2026 I was a Product Analyst at Fictional Logistics Co., where I led a warehouse scheduling pilot across two sites.",
+        "added": false
+      },
+      {
+        "text": " Operations has been in my life since I helped out at my family's bakery growing up.",
+        "added": false
+      },
+      {
+        "text": " That thread has warmly pulled me toward climate tech.",
+        "added": true
+      },
+      {
+        "text": " I'm aiming for Product Manager roles at climate tech or energy software companies, to bring my operations and product experience into climate tech.",
+        "added": false
+      },
+      {
+        "text": " I'm so curious about how people make that leap.",
+        "added": true
+      },
+      {
+        "text": " I'd love to learn from you which operations skills carried over into product, and how to break into energy software.",
+        "added": false
+      }
+    ],
+    "tmay_2min": [
+      {
+        "text": "Thank you for taking the time to talk with me today, Sam.",
+        "added": false
+      },
+      {
+        "text": " I'm really glad",
+        "added": true
+      },
+      {
+        "text": " to meet someone from the same MBA program, found through the alumni directory.",
+        "added": false
+      },
+      {
+        "text": "\n\nI'm Jordan, an MBA candidate in the class of 2028.",
+        "added": false
+      },
+      {
+        "text": " Before school, I spent 2022 to 2026 as a Product Analyst at Fictional Logistics Co., where I led a warehouse scheduling pilot across two sites.",
+        "added": false
+      },
+      {
+        "text": " I like telling the story of our first failed pilot and what it taught me.",
+        "added": false
+      },
+      {
+        "text": " Honestly, that failure is part of why I love this work.",
+        "added": true
+      },
+      {
+        "text": " Outside of work, I volunteered as a logistics coordinator at Sample Community Food Bank from 2023 to 2025.",
+        "added": false
+      },
+      {
+        "text": " My interest in operations goes back to helping at my family's bakery as a kid.",
+        "added": false
+      },
+      {
+        "text": "\n\nThose experiences have left me excited about climate tech.",
+        "added": true
+      },
+      {
+        "text": " My goal is to bring my operations and product experience into climate tech, and I'm targeting Product Manager roles at climate tech or energy software companies.",
+        "added": false
+      },
+      {
+        "text": " I'm curious, and a little in awe, about how people actually make that move.",
+        "added": true
+      },
+      {
+        "text": " I'm still early in figuring out the path, so I'm approaching this conversation with an open mind.",
+        "added": true
+      },
+      {
+        "text": "\n\nThat's why your path caught my eye.",
+        "added": true
+      },
+      {
+        "text": " You were an Operations Consultant at Sample Consulting Group, you're now Director of Product at Example Energy, and you've spoken on a climate tech panel.",
+        "added": false
+      },
+      {
+        "text": " I'd love to learn which operations skills carried over into product for you, and how to break into energy software.",
+        "added": false
+      },
+      {
+        "text": " Hearing how your operations years shaped your product work would mean a lot to me.",
+        "added": true
+      },
+      {
+        "text": " I'm grateful for any perspective you can share.",
+        "added": true
+      }
+    ],
+    "email_words": 102,
+    "email_over_limit": false,
+    "tone": "Warm, Curious",
+    "tone_kind": "suggested"
+  },
+  "checks": {
+    "doubleQuestions": 0,
+    "emailWords": 102,
+    "emailUnder120": true,
+    "questionCount": 5,
+    "questionsMentioningCompany": 3,
+    "tmay1Thanks": true,
+    "tmay2Thanks": true,
+    "tmay1Words": 131,
+    "tmay2Words": 263,
+    "addedPhrases1": 3,
+    "addedPhrases2": 8
+  }
+}

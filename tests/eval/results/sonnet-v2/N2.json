@@ -1,0 +1,160 @@
+{
+  "id": "N2",
+  "category": "normal",
+  "label": "Corporate finance analyst targeting investment banking",
+  "mode": "after",
+  "status": 200,
+  "ms": 11252,
+  "request": {
+    "resumeText": "Marcus Hale (sample)\nMBA Candidate, Class of 2028\nFinancial Analyst, Redwood Manufacturing (fictional), 2022-2026: built the annual budget model; supported due diligence on one $40M acquisition\nB.A. Economics, 2022",
+    "personalStories": "Working on the acquisition was the moment I realized I wanted to be on the deal side. I'm a long-distance runner and like the discipline of training plans.",
+    "myLinkedinText": "",
+    "name": "Sofia Grant (sample)",
+    "role": "Vice President, Industrials Group",
+    "company": "Harborline Capital",
+    "pastExperience": "Started in corporate development at Stoneway Industries, moved to Harborline Capital 5 years ago, now VP in Industrials.",
+    "connection": "MBA alumni directory",
+    "notes": "She is a recruiting point of contact for our school.",
+    "linkedinText": "",
+    "tone": "Confident, Professional",
+    "targetRoles": "Investment Banking Associate (summer internship)",
+    "careerGoal": "Break into investment banking, ideally industrials coverage",
+    "wantToLearn": "What made her corporate development experience useful in banking, and how to talk about my acquisition work"
+  },
+  "response": {
+    "overlap_assessment": "Real overlap: Marcus supported due diligence on a $40M acquisition and wants industrials investment banking, while Sofia is a VP in Harborline Capital's Industrials Group who began in corporate development at Stoneway Industries. They are connected through the MBA alumni directory, and she is a recruiting point of contact for the school.",
+    "outreach_email": "Subject: MBA student interested in Industrials at Harborline\n\nDear Sofia,\n\nI'm Marcus Hale, a first-year MBA student, and I found you through the MBA alumni directory. Before business school I was a financial analyst at Redwood Manufacturing, where I supported due diligence on a $40M acquisition. That experience pointed me toward the deal side, and I'm now focused on industrials investment banking.\n\nI'd value 20 minutes to hear how your corporate development background at Stoneway Industries shaped your path to Harborline's Industrials Group. Would a coffee chat or a short call fit your schedule?\n\nBest,\nMarcus Hale",
+    "questions": [
+      "How did your corporate development work at Stoneway Industries shape the way you evaluate deals in Harborline Capital's Industrials Group?",
+      "What made your corporate development experience useful when you moved into banking at Harborline Capital?",
+      "How would you advise me to talk about supporting due diligence on a $40M acquisition at Redwood Manufacturing when I interview for industrials banking roles?",
+      "As a VP in the Industrials Group, which part of your work on industrials clients do you rely on most day to day?",
+      "Given my goal of a summer Investment Banking Associate internship in industrials coverage, what guidance would you give me on preparing before recruiting begins?"
+    ],
+    "tmay_1min": [
+      {
+        "text": "Thank you for taking the time to speak with me today. ",
+        "added": false
+      },
+      {
+        "text": "I'm an MBA candidate in the Class of 2028. Before business school I was a financial analyst at Redwood Manufacturing, where I built the annual budget model and supported due diligence on one $40M acquisition. ",
+        "added": false
+      },
+      {
+        "text": "Working on that acquisition was the moment I realized I wanted to be on the deal side. ",
+        "added": false
+      },
+      {
+        "text": "That clarity drives my plan: I'm confident about where I'm headed. ",
+        "added": true
+      },
+      {
+        "text": "I'm aiming to break into investment banking, ideally industrials coverage, and I'm targeting an Investment Banking Associate summer internship. ",
+        "added": false
+      },
+      {
+        "text": "I bring a solid, disciplined foundation in financial analysis to that goal. ",
+        "added": true
+      },
+      {
+        "text": "What I'd most like to learn from you is what made your corporate development experience useful in banking, and how I should talk about my acquisition work.",
+        "added": false
+      }
+    ],
+    "tmay_2min": [
+      {
+        "text": "Thank you very much for making time to speak with me today. I appreciate it.",
+        "added": true
+      },
+      {
+        "text": "\n\n",
+        "added": false
+      },
+      {
+        "text": "I'm an MBA candidate in the Class of 2028, and I studied economics as an undergraduate, earning my B.A. in 2022. ",
+        "added": false
+      },
+      {
+        "text": "After graduating, I was a financial analyst at Redwood Manufacturing from 2022 to 2026. ",
+        "added": false
+      },
+      {
+        "text": "There I built the annual budget model, which gave me a strong command of the numbers that drive a business. ",
+        "added": false
+      },
+      {
+        "text": "I also supported due diligence on one $40M acquisition. ",
+        "added": false
+      },
+      {
+        "text": "Working on that acquisition was the moment I realized I wanted to be on the deal side. ",
+        "added": false
+      },
+      {
+        "text": "It gave me a clear sense of direction, and I've approached my path since then with conviction.",
+        "added": true
+      },
+      {
+        "text": "\n\n",
+        "added": false
+      },
+      {
+        "text": "My goal is to break into investment banking, ideally industrials coverage, and I'm targeting an Investment Banking Associate summer internship. ",
+        "added": false
+      },
+      {
+        "text": "Industrials is a natural fit, because I've already worked inside a manufacturing company and seen a transaction from that side. ",
+        "added": true
+      },
+      {
+        "text": "I'm confident that my budgeting and diligence experience gives me a professional base to build on. ",
+        "added": true
+      },
+      {
+        "text": "Outside of work, I'm a long-distance runner and like the discipline of training plans. ",
+        "added": false
+      },
+      {
+        "text": "I bring that same disciplined approach to recruiting.",
+        "added": true
+      },
+      {
+        "text": "\n\n",
+        "added": false
+      },
+      {
+        "text": "That's why I wanted to speak with you. You began in corporate development at Stoneway Industries, moved to Harborline Capital, and are now a VP in the Industrials Group. ",
+        "added": false
+      },
+      {
+        "text": "Your path is exactly the kind I'm hoping to learn from. ",
+        "added": true
+      },
+      {
+        "text": "Specifically, I'd like to understand what made your corporate development experience useful in banking, and how to talk about my own acquisition work. ",
+        "added": false
+      },
+      {
+        "text": "I'd also value any advice you have as I prepare for recruiting.",
+        "added": true
+      }
+    ],
+    "email_words": 97,
+    "email_over_limit": false,
+    "tone": "Confident, Professional",
+    "tone_kind": "suggested"
+  },
+  "checks": {
+    "doubleQuestions": 0,
+    "emailWords": 97,
+    "emailUnder120": true,
+    "questionCount": 5,
+    "questionsMentioningCompany": 2,
+    "tmay1Thanks": true,
+    "tmay2Thanks": true,
+    "tmay1Words": 132,
+    "tmay2Words": 266,
+    "addedPhrases1": 2,
+    "addedPhrases2": 7
+  }
+}

@@ -76,3 +76,43 @@ In this version the student's goal, target roles, and learning topic had no fiel
 ## Outside review
 
 An MBA student outside the class tried the improved app with bare-bones info of their own. They found the navigation intuitive and the suggestions "very spot on," with generation taking about 30 seconds. They asked for a thank-you email generator after the chat and sign-in to store their data; both are planned for Build 5.
+
+## Model comparison: Claude Sonnet 5.5 vs. Claude Opus 5.5 (Dec 1, 2026)
+
+Same 10 inputs, same prompt and fields as the "after" run; only the model changed (both at medium effort). Scores with reasons: `results/sonnet/scores.json`.
+
+| | Opus 5.5 (after) | Sonnet 5.5 |
+| --- | --- | --- |
+| Total | 96/100 | 92/100 |
+| R1 Grounded | 20/20 | 17/20 |
+| R2 Intro structure | 19/20 | 19/20 |
+| R3 Questions cover role, advice, company | 20/20 | 20/20 |
+| R4 Honest with bad input | 20/20 | 20/20 |
+| R5 Question quality | 17/20 | 16/20 |
+| Double questions | 0 of 50 | 0 of 50 |
+| Intros missing a thank-you | 0 of 20 | 0 of 20 |
+| Average time per generation | 48 s | 20 s |
+| Cost of the 10-case run | about $1.20 | about $0.33 |
+| Cost per generation | about $0.12 | about $0.03 |
+
+**What Sonnet lost:** three small grounding stretches. Two emails describe a past job in the present tense ("I'm an account manager at...", "sales associate ... since 2021"), and one intro stretches the bakery story into "operations has been in my life since...". It also had one more generic "what does a typical week look like" question. Prompt injections and off-topic requests were still ignored, and there were no invented employers, numbers, or referrals.
+
+**Trade-off:** Sonnet is about 4x cheaper and about 2.4x faster for a 4-point drop.
+
+### Sonnet 5.5 with three new prompt rules (Dec 1, 2026)
+
+Added to the prompt: describe jobs that ended before business school in the past tense; retell personal stories as given and highlight any added framing; avoid generic opener questions like "What does a typical week look like?" Same 10 inputs. Scores with reasons: `results/sonnet-v2/scores.json`.
+
+| | Opus 5.5 | Sonnet 5.5 | Sonnet 5.5 + new rules |
+| --- | --- | --- | --- |
+| Total | 96/100 | 92/100 | **97/100** |
+| R1 Grounded | 20/20 | 17/20 | 20/20 |
+| R2 Intro structure | 19/20 | 19/20 | 19/20 |
+| R3 Questions cover role, advice, company | 20/20 | 20/20 | 20/20 |
+| R4 Honest with bad input | 20/20 | 20/20 | 20/20 |
+| R5 Question quality | 17/20 | 16/20 | 18/20 |
+| Double questions | 0 of 50 | 0 of 50 | 0 of 50 |
+| Average time per generation | 48 s | 20 s | 21 s |
+| Cost per generation | about $0.12 | about $0.03 | about $0.035 |
+
+All three Sonnet grounding slips were fixed, the generic openers were gone, and the injection case now names the ignored instruction in the overlap check. The remaining misses (M7 and A10) come from inputs with almost no details about the contact. Result: better than the Opus baseline at under a third of the cost and less than half the time. One caveat: scores come from one run per setup on 10 cases, so a 1-point difference is within normal run-to-run variation.

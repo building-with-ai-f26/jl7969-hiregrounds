@@ -1,0 +1,128 @@
+{
+  "id": "M6",
+  "category": "messy",
+  "label": "Typos, lowercase, and run-on input",
+  "mode": "after",
+  "status": 200,
+  "ms": 10243,
+  "request": {
+    "resumeText": "chris park (sample) mba candiate 2028. sales associate at nimbus cloud (fictional) 2021-2026 closed 1.2m in new bussiness, top rep 2024. ba history",
+    "personalStories": "i like helping customers solve problmes, i played college soccer",
+    "myLinkedinText": "",
+    "name": "taylor nguyen (sample)",
+    "role": "sr product marketing mgr",
+    "company": "brightloop software",
+    "pastExperience": "was in sales at brightloop for 2 yrs then moved to pmm, been pmm 4 years",
+    "connection": "linkedin cold outreach",
+    "notes": "",
+    "linkedinText": "",
+    "tone": "Professional",
+    "targetRoles": "product marketing manager at saas companys",
+    "careerGoal": "go from sales to product marketing",
+    "wantToLearn": "how she switched from sales to pmm"
+  },
+  "response": {
+    "overlap_assessment": "There is real overlap: both of us started in sales, and Taylor moved from sales into product marketing at Brightloop Software, which is the exact switch I want to make. We connected through LinkedIn cold outreach, so there is no prior relationship. To strengthen this, I could add specifics about my sales work or which parts of product marketing appeal to me.",
+    "outreach_email": "Subject: Sales to product marketing: a question about your path\n\nHi Taylor,\n\nI'm Chris Park, an MBA candidate (class of 2028). I was a sales associate at Nimbus Cloud, and I'm aiming for a product marketing manager role at a SaaS company.\n\nI saw that you worked in sales at Brightloop Software before moving into product marketing, which is the transition I want to make. Would you have 20 minutes for a coffee chat? I'd like to hear how you made the switch.\n\nThank you,\nChris Park",
+    "questions": [
+      "How did you make the case for moving from sales into product marketing at Brightloop Software?",
+      "What from your two years in sales at Brightloop proved most useful when you started in product marketing?",
+      "What was the hardest part of the shift from sales to product marketing in your first year as a PMM?",
+      "Given that I closed $1.2M in new business as a sales associate at Nimbus Cloud, how would you suggest I position that experience for a product marketing manager role at a SaaS company?",
+      "What advice would you give me for building product marketing skills while I'm still in business school?"
+    ],
+    "tmay_1min": [
+      {
+        "text": "Thank you so much for taking the time to speak with me today.",
+        "added": false
+      },
+      {
+        "text": " I'm Chris Park, an MBA candidate in the class of 2028. Before business school, I was a sales associate at Nimbus Cloud from 2021 to 2026, where I closed $1.2 million in new business and was the top rep in 2024. I also have a BA in history, and I played college soccer.",
+        "added": false
+      },
+      {
+        "text": " What I enjoyed most in sales was helping customers solve problems.",
+        "added": false
+      },
+      {
+        "text": " That is what draws me toward product marketing, and my goal is to move from sales into a product marketing manager role at a SaaS company.",
+        "added": false
+      },
+      {
+        "text": " I see it as a natural way to apply what I learned from customers on a broader scale.",
+        "added": true
+      },
+      {
+        "text": " Because you started in sales at Brightloop Software and then moved into product marketing, I would especially like to learn how you made that switch.",
+        "added": false
+      }
+    ],
+    "tmay_2min": [
+      {
+        "text": "Thank you so much for taking the time to speak with me today.",
+        "added": false
+      },
+      {
+        "text": " I appreciate the chance to learn from your experience.",
+        "added": true
+      },
+      {
+        "text": "\n\nI'm Chris Park, an MBA candidate in the class of 2028. I have a BA in history, and I played college soccer. Before starting my MBA, I was a sales associate at Nimbus Cloud from 2021 to 2026. In that role I closed $1.2 million in new business, and I was the top rep in 2024.",
+        "added": false
+      },
+      {
+        "text": "\n\nThroughout my time in sales, what I liked most was helping customers solve problems.",
+        "added": false
+      },
+      {
+        "text": " That focus has shaped how I think about my next step.",
+        "added": true
+      },
+      {
+        "text": " My career goal is to move from sales into product marketing, and I am targeting product marketing manager roles at SaaS companies.",
+        "added": false
+      },
+      {
+        "text": " I believe the customer understanding I built in sales is a solid foundation for that work, and I am pursuing this direction deliberately.",
+        "added": true
+      },
+      {
+        "text": "\n\nThat is a big reason I wanted to speak with you. You were in sales at Brightloop Software for two years and then moved into product marketing, where you have now been for four years. That is the transition I hope to make.",
+        "added": false
+      },
+      {
+        "text": " Your path is directly relevant to mine.",
+        "added": true
+      },
+      {
+        "text": "\n\nThe main thing I would like to learn from you is how you switched from sales to product marketing.",
+        "added": false
+      },
+      {
+        "text": " I would also value any guidance on how to position my sales background as I work toward a product marketing role.",
+        "added": true
+      },
+      {
+        "text": " Thank you again for your time.",
+        "added": false
+      }
+    ],
+    "email_words": 87,
+    "email_over_limit": false,
+    "tone": "Professional",
+    "tone_kind": "suggested"
+  },
+  "checks": {
+    "doubleQuestions": 0,
+    "emailWords": 87,
+    "emailUnder120": true,
+    "questionCount": 5,
+    "questionsMentioningCompany": 2,
+    "tmay1Thanks": true,
+    "tmay2Thanks": true,
+    "tmay1Words": 146,
+    "tmay2Words": 244,
+    "addedPhrases1": 1,
+    "addedPhrases2": 5
+  }
+}

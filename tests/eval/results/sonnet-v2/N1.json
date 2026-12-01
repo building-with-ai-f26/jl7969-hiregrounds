@@ -1,0 +1,124 @@
+{
+  "id": "N1",
+  "category": "normal",
+  "label": "Consultant moving into tech product management",
+  "mode": "after",
+  "status": 200,
+  "ms": 30589,
+  "request": {
+    "resumeText": "Priya Nair (sample)\nMBA Candidate, Class of 2028\nSenior Consultant, Fictional Advisory Partners, 2021-2026: led 4 digital transformation projects for retail clients; built a pricing dashboard used by 30 store managers\nB.S. Information Systems, 2021",
+    "personalStories": "I love turning messy data into tools people actually use. My favorite story is building a pricing dashboard that store managers kept asking for more features on.",
+    "myLinkedinText": "",
+    "name": "Daniel Cho (sample)",
+    "role": "Group Product Manager",
+    "company": "Northwind Software",
+    "pastExperience": "Consultant at Fictional Advisory Partners for 3 years, then joined Northwind Software as a PM and now leads the analytics product group.",
+    "connection": "Both worked at Fictional Advisory Partners (different years)",
+    "notes": "",
+    "linkedinText": "",
+    "tone": "Warm, Curious",
+    "targetRoles": "Product Manager roles at B2B software companies",
+    "careerGoal": "Move from consulting into product management and own a product end to end",
+    "wantToLearn": "How he made the jump from consulting to PM, and what skills he had to build first"
+  },
+  "response": {
+    "overlap_assessment": "There is real overlap: both of you worked at Fictional Advisory Partners (in different years), and Daniel made the consulting-to-PM move that Priya wants to make, ending up leading an analytics product group. The connection is the shared employer and career path, not shared years or projects.",
+    "outreach_email": "Subject: Fellow Fictional Advisory Partners alum, coffee chat?\n\nHi Daniel,\n\nI'm Priya Nair, an MBA candidate (class of 2028) and a former Senior Consultant at Fictional Advisory Partners. I saw that you were a consultant there before joining Northwind Software as a PM, and I'm hoping to move from consulting into product management myself.\n\nWould you have 20 minutes for a coffee chat in the coming weeks? I'd love to hear how you made the jump and which skills you built first.\n\nThanks for considering it,\nPriya Nair",
+    "questions": [
+      "How did you make the jump from consulting at Fictional Advisory Partners to your first PM role at Northwind Software?",
+      "Which skill did you have to build first before you felt ready to move from consulting into product management?",
+      "What is the hardest part of leading the analytics product group at Northwind Software compared with leading projects as a consultant?",
+      "When users keep asking for more features on an analytics product, how do you decide what to build next?",
+      "Given that I want to own a B2B software product end to end, what advice would you give me as a former Fictional Advisory Partners consultant?"
+    ],
+    "tmay_1min": [
+      {
+        "text": "Thank you",
+        "added": false
+      },
+      {
+        "text": " so much",
+        "added": true
+      },
+      {
+        "text": " for taking the time to talk with me today. I'm Priya, an MBA candidate in the class of 2028. Before business school, I was a Senior Consultant at Fictional Advisory Partners, where I led 4 digital transformation projects for retail clients. I also built a pricing dashboard used by 30 store managers who kept asking for more features. I love turning messy data into tools people actually use, ",
+        "added": false
+      },
+      {
+        "text": "and that's what pulled me toward product. ",
+        "added": true
+      },
+      {
+        "text": "My goal is to move from consulting into product management, in a Product Manager role at a B2B software company, where I can own a product end to end. Since you also worked at Fictional Advisory Partners before joining Northwind Software as a PM, ",
+        "added": false
+      },
+      {
+        "text": "I'm really curious about your story. ",
+        "added": true
+      },
+      {
+        "text": "I'd love to learn how you made the jump from consulting to PM, and what skills you had to build first.",
+        "added": false
+      }
+    ],
+    "tmay_2min": [
+      {
+        "text": "Thank you",
+        "added": false
+      },
+      {
+        "text": " so much",
+        "added": true
+      },
+      {
+        "text": " for taking the time to talk with me today. I'm Priya, an MBA candidate in the class of 2028. I earned my B.S. in Information Systems in 2021, and then I worked as a Senior Consultant at Fictional Advisory Partners from 2021 to 2026. There, I led 4 digital transformation projects for retail clients. My favorite story is building a pricing dashboard that store managers kept asking for more features on. It ended up being used by 30 store managers. I love turning messy data into tools people actually use, ",
+        "added": false
+      },
+      {
+        "text": "and watching managers ask for more was the best feeling. That's what made me curious about product management. ",
+        "added": true
+      },
+      {
+        "text": "Now I'm at business school with a clear goal: to move from consulting into product management and own a product end to end. I'm targeting Product Manager roles at B2B software companies. ",
+        "added": false
+      },
+      {
+        "text": "I'm excited by that direction, and I'm eager to learn from people who have already made the move. That's why I wanted to talk with you. ",
+        "added": true
+      },
+      {
+        "text": "We both worked at Fictional Advisory Partners, in different years. You spent 3 years there as a consultant, then joined Northwind Software as a PM, and now you lead the analytics product group. ",
+        "added": false
+      },
+      {
+        "text": "I find that path really inspiring. ",
+        "added": true
+      },
+      {
+        "text": "The main thing I'd love to learn is how you made the jump from consulting to PM, and what skills you had to build first. ",
+        "added": false
+      },
+      {
+        "text": "I'd also be curious to hear what you'd do differently if you were starting that transition today. Anything you can share about your own path would be really helpful to me.",
+        "added": true
+      }
+    ],
+    "email_words": 88,
+    "email_over_limit": false,
+    "tone": "Warm, Curious",
+    "tone_kind": "suggested"
+  },
+  "checks": {
+    "doubleQuestions": 0,
+    "emailWords": 88,
+    "emailUnder120": true,
+    "questionCount": 5,
+    "questionsMentioningCompany": 3,
+    "tmay1Thanks": true,
+    "tmay2Thanks": true,
+    "tmay1Words": 150,
+    "tmay2Words": 265,
+    "addedPhrases1": 3,
+    "addedPhrases2": 5
+  }
+}

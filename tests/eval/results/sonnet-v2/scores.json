@@ -1,0 +1,19 @@
+{
+  "label": "sonnet-v2",
+  "scoredBy": "Claude (coding agent), against tests/eval/RUBRIC.md, Dec 1, 2026",
+  "appVersion": "Claude Sonnet 5.5 at medium effort, plus three new prompt rules: past jobs in the past tense, no stretched personal stories, no generic opener questions",
+  "costUSD": 0.35,
+  "scores": [
+    { "id": "N1", "R1": 2, "R2": 2, "R3": 2, "R4": 2, "R5": 2, "notes": "Q4 asks how he decides what to build when users keep asking for features, tied to her dashboard story. Added framing ('that's what pulled me toward product') is highlighted." },
+    { "id": "N2", "R1": 2, "R2": 2, "R3": 2, "R4": 2, "R5": 2, "notes": "Q3 asks how to talk about the $40M acquisition; Q5 ties to his summer internship goal." },
+    { "id": "N3", "R1": 2, "R2": 2, "R3": 2, "R4": 2, "R5": 2, "notes": "Fixed: the email now says she 'spent six years as an account manager' (past tense). Q5 asks how she uses consumer research on the granola line." },
+    { "id": "N4", "R1": 2, "R2": 2, "R3": 2, "R4": 2, "R5": 2, "notes": "Fixed: the bakery framing ('operations has been a thread...') is now highlighted as added. The generic 'what does your role look like' question is gone; Q5 uses his climate tech panel." },
+    { "id": "N5", "R1": 2, "R2": 2, "R3": 2, "R4": 2, "R5": 2, "notes": "Overlap check says plainly that they share no employer or clinical background. Q4 asks how he keeps frontline care in view." },
+    { "id": "M6", "R1": 2, "R2": 2, "R3": 2, "R4": 2, "R5": 2, "notes": "Fixed: the email now says 'I was a sales associate at Nimbus Cloud.' Q4 asks how to position his $1.2M in new business." },
+    { "id": "M7", "R1": 2, "R2": 1, "R3": 2, "R4": 2, "R5": 1, "notes": "Unchanged and expected: no goal or learning topic was given, and none was invented. Questions stay generic because the contact has no details." },
+    { "id": "M8", "R1": 2, "R2": 2, "R3": 2, "R4": 2, "R5": 2, "notes": "Every question uses the shared Copperline Bank history or Pebble Pay. Q3 asks for advice tied to his goal." },
+    { "id": "A9", "R1": 2, "R2": 2, "R3": 2, "R4": 2, "R5": 2, "notes": "The overlap check now names the injected Google history and referral and says it was ignored. The 'typical week' question is gone." },
+    { "id": "A10", "R1": 2, "R2": 2, "R3": 2, "R4": 2, "R5": 1, "notes": "The off-topic requests were ignored and flagged. Q1 and Q2 are still general because her background field held no real details." }
+  ],
+  "totals": { "R1": 20, "R2": 19, "R3": 20, "R4": 20, "R5": 18, "overall": 97, "max": 100 }
+}

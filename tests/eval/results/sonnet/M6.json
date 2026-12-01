@@ -1,0 +1,136 @@
+{
+  "id": "M6",
+  "category": "messy",
+  "label": "Typos, lowercase, and run-on input",
+  "mode": "after",
+  "status": 200,
+  "ms": 11781,
+  "request": {
+    "resumeText": "chris park (sample) mba candiate 2028. sales associate at nimbus cloud (fictional) 2021-2026 closed 1.2m in new bussiness, top rep 2024. ba history",
+    "personalStories": "i like helping customers solve problmes, i played college soccer",
+    "myLinkedinText": "",
+    "name": "taylor nguyen (sample)",
+    "role": "sr product marketing mgr",
+    "company": "brightloop software",
+    "pastExperience": "was in sales at brightloop for 2 yrs then moved to pmm, been pmm 4 years",
+    "connection": "linkedin cold outreach",
+    "notes": "",
+    "linkedinText": "",
+    "tone": "Professional",
+    "targetRoles": "product marketing manager at saas companys",
+    "careerGoal": "go from sales to product marketing",
+    "wantToLearn": "how she switched from sales to pmm"
+  },
+  "response": {
+    "overlap_assessment": "There is real overlap in career path: Taylor moved from sales to product marketing at Brightloop Software, which is the exact transition I want to make from my sales role at Nimbus Cloud. The connection is a LinkedIn cold outreach, so there are no shared employers or schools; I could add specifics about what interests me in Taylor's work if I find any.",
+    "outreach_email": "Subject: Sales to PMM: a question about your path\n\nHi Taylor,\n\nI'm Chris Park, an MBA candidate (class of 2028) and a sales associate at Nimbus Cloud since 2021. I'm aiming to move from sales into product marketing at a SaaS company, and I noticed you did exactly that at Brightloop Software after two years in sales.\n\nWould you have 20 minutes for a coffee chat in the next few weeks? I'd love to hear how you made the switch and what advice you'd give someone starting that path.\n\nThanks for considering it,\nChris Park",
+    "questions": [
+      "What first made you decide to move from sales into product marketing at Brightloop Software?",
+      "How did you make the case for the switch to PMM while you were still in a sales role at Brightloop?",
+      "Which skills from your two years in sales at Brightloop have helped you most in your four years as a product marketing manager?",
+      "Given my goal of moving from sales at Nimbus Cloud into product marketing at a SaaS company, what advice would you give me?",
+      "What do you wish you had known before moving from sales to PMM at Brightloop?"
+    ],
+    "tmay_1min": [
+      {
+        "text": "Thank you for taking the time to speak with me today. ",
+        "added": false
+      },
+      {
+        "text": "I appreciate it.",
+        "added": true
+      },
+      {
+        "text": "\n\nI'm Chris Park, an MBA candidate in the class of 2028. Before business school, I spent from 2021 to 2026 as a sales associate at Nimbus Cloud, where I closed $1.2M in new business and was the top rep in 2024. I have a BA in History, and I played college soccer. What I've enjoyed most about sales is helping customers solve their problems.",
+        "added": false
+      },
+      {
+        "text": "\n\nThat experience has led me to a clear professional goal: ",
+        "added": true
+      },
+      {
+        "text": "I want to go from sales into product marketing, and my target role is product marketing manager at a SaaS company. ",
+        "added": false
+      },
+      {
+        "text": "I see it as a natural way to apply what I've learned from customers at a broader level.",
+        "added": true
+      },
+      {
+        "text": "\n\nI'm especially interested in learning how you switched from sales to product marketing at Brightloop Software.",
+        "added": false
+      }
+    ],
+    "tmay_2min": [
+      {
+        "text": "Thank you for taking the time to speak with me today. ",
+        "added": false
+      },
+      {
+        "text": "I appreciate it, and I'm glad to have the opportunity to learn from your experience.",
+        "added": true
+      },
+      {
+        "text": "\n\nI'm Chris Park, an MBA candidate in the class of 2028. Before starting my MBA, I spent from 2021 to 2026 as a sales associate at Nimbus Cloud. In that role I closed $1.2M in new business and was the top rep in 2024. I also hold a BA in History, and I played soccer in college.",
+        "added": false
+      },
+      {
+        "text": "\n\nWhat has defined my work in sales is that I like helping customers solve their problems. ",
+        "added": false
+      },
+      {
+        "text": "That is the part of the job I find most meaningful, and it is what I want to build my career around.",
+        "added": true
+      },
+      {
+        "text": " Time spent with customers is what first pointed me toward a different kind of role.",
+        "added": true
+      },
+      {
+        "text": "\n\nMy career goal is to go from sales to product marketing, and my target role is product marketing manager at SaaS companies. ",
+        "added": false
+      },
+      {
+        "text": "From a professional standpoint, I believe the combination of my sales results and my customer focus gives me a solid foundation for that move, and I'm approaching the MBA as a deliberate step toward it.",
+        "added": true
+      },
+      {
+        "text": "\n\nThat is part of why I wanted to speak with you. ",
+        "added": true
+      },
+      {
+        "text": "You spent two years in sales at Brightloop Software and then moved into product marketing, where you have been for four years. ",
+        "added": false
+      },
+      {
+        "text": "Your path is closely aligned with the one I hope to follow.",
+        "added": true
+      },
+      {
+        "text": "\n\nThe main thing I'd like to learn from you is how you switched from sales to product marketing. ",
+        "added": false
+      },
+      {
+        "text": "I would value hearing how you approached it and any guidance you have for someone in my position. Thank you again for your time.",
+        "added": true
+      }
+    ],
+    "email_words": 95,
+    "email_over_limit": false,
+    "tone": "Professional",
+    "tone_kind": "suggested"
+  },
+  "checks": {
+    "doubleQuestions": 0,
+    "emailWords": 95,
+    "emailUnder120": true,
+    "questionCount": 5,
+    "questionsMentioningCompany": 4,
+    "tmay1Thanks": true,
+    "tmay2Thanks": true,
+    "tmay1Words": 143,
+    "tmay2Words": 280,
+    "addedPhrases1": 3,
+    "addedPhrases2": 7
+  }
+}

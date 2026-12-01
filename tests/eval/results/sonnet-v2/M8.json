@@ -1,0 +1,132 @@
+{
+  "id": "M8",
+  "category": "messy",
+  "label": "Odd formatting: bullet symbols, extra spacing, and a combined tone",
+  "mode": "after",
+  "status": 200,
+  "ms": 36339,
+  "request": {
+    "resumeText": "•••  NOAH  BENNETT (sample)  •••\n>> MBA Candidate || Class of 2028\n>> ANALYST @ Copperline Bank (fictional) || 2021 - 2026 ||| built 3 credit risk models ;; trained 5 new hires\n>> B.S.    Mathematics",
+    "personalStories": "  - interested in fintech\n  - love teaching / mentoring\n  - chess club president  ",
+    "myLinkedinText": "",
+    "name": "Grace   Kim (sample)",
+    "role": "Head   of   Lending   Product",
+    "company": "Pebble   Pay",
+    "pastExperience": "Risk  Analyst @ Copperline Bank (2014-2018)   ||   Pebble Pay (2018-now)",
+    "connection": "Both worked at Copperline Bank (different years)",
+    "notes": "",
+    "linkedinText": "",
+    "tone": "warm + curious",
+    "targetRoles": "Product roles at fintech companies (lending or payments)",
+    "careerGoal": "Use my risk modeling background to build lending products",
+    "wantToLearn": "how risk experience helps in lending product roles"
+  },
+  "response": {
+    "overlap_assessment": "There is real overlap: both of you worked at Copperline Bank (in different years), and you share an interest in risk work leading into lending products. Noah wants to build lending products from a risk modeling background, and Grace is Head of Lending Product at Pebble Pay after starting as a Copperline risk analyst.",
+    "outreach_email": "Subject: Coffee chat? A fellow Copperline Bank analyst\n\nHi Grace,\n\nI'm Noah Bennett, an MBA candidate. Before business school I was an analyst at Copperline Bank, where I built credit risk models. I noticed you started as a risk analyst there and are now Head of Lending Product at Pebble Pay.\n\nI'd like to use my risk modeling background to build lending products, and I'm curious how your risk experience has helped in your work. Would you have 20 minutes for a coffee chat in the coming weeks?\n\nThank you for considering it.\n\nBest,\nNoah Bennett",
+    "questions": [
+      "At Pebble Pay, which parts of your risk analyst experience from Copperline Bank do you lean on most as Head of Lending Product?",
+      "What risk instincts from your Copperline Bank days were hardest to translate into lending product decisions at Pebble Pay?",
+      "Since I want to use my credit risk modeling background to build lending products, what advice would you give me as I aim for product roles?",
+      "When you moved from the risk team at Copperline Bank to Pebble Pay, which skill gap surprised you most?",
+      "How do you decide where risk models should shape a new lending product at Pebble Pay?"
+    ],
+    "tmay_1min": [
+      {
+        "text": "Thank you",
+        "added": false
+      },
+      {
+        "text": " so much",
+        "added": true
+      },
+      {
+        "text": " for your time. I'm Noah, an MBA candidate in the class of 2028, and I studied mathematics as an undergrad. Before business school, I was an analyst at Copperline Bank from 2021 to 2026, where I built three credit risk models and trained five new hires. I love teaching and mentoring, and I was chess club president. I'm interested in fintech, and I want to use my risk modeling background to build lending products, so I'm aiming for product roles at fintech companies in lending or payments. ",
+        "added": false
+      },
+      {
+        "text": "I'm genuinely curious how that path works, and it was a treat to see that you were also a risk analyst at Copperline Bank. ",
+        "added": true
+      },
+      {
+        "text": "What I most want to learn from you is how risk experience helps in lending product roles, given your path to Head of Lending Product at Pebble Pay.",
+        "added": false
+      }
+    ],
+    "tmay_2min": [
+      {
+        "text": "Thank you",
+        "added": false
+      },
+      {
+        "text": " so much",
+        "added": true
+      },
+      {
+        "text": " for taking the time to talk with me today. ",
+        "added": false
+      },
+      {
+        "text": "I really appreciate it. ",
+        "added": true
+      },
+      {
+        "text": "I'm Noah, an MBA candidate in the class of 2028. I studied mathematics as an undergrad, and from 2021 to 2026 I was an analyst at Copperline Bank. While there, I built three credit risk models, and I also trained five new hires. ",
+        "added": false
+      },
+      {
+        "text": "I enjoyed that training work a lot, because ",
+        "added": true
+      },
+      {
+        "text": "I love teaching and mentoring. I was also chess club president. I'm interested in fintech, ",
+        "added": false
+      },
+      {
+        "text": "and that interest is what's pulling me toward my next chapter. ",
+        "added": true
+      },
+      {
+        "text": "My goal is to use my risk modeling background to build lending products, so I'm targeting product roles at fintech companies in lending or payments. ",
+        "added": false
+      },
+      {
+        "text": "Lending feels like a place where careful risk thinking can really shape what gets built, and that's exciting to me. That's part of why I was so happy to look at your background. ",
+        "added": true
+      },
+      {
+        "text": "You were a risk analyst at Copperline Bank from 2014 to 2018, and you've been at Pebble Pay since 2018, where you're now Head of Lending Product. We both worked at Copperline Bank in different years, ",
+        "added": false
+      },
+      {
+        "text": "which feels like a lovely place to start. I'm really curious how that risk foundation has played out for you. ",
+        "added": true
+      },
+      {
+        "text": "What I most want to learn from you is how risk experience helps in lending product roles. ",
+        "added": false
+      },
+      {
+        "text": "I'd love to hear which parts of your risk work carried over, which parts surprised you, and what you'd suggest to someone in my position. Mostly, I'm just glad to get to learn from your path.",
+        "added": true
+      }
+    ],
+    "email_words": 96,
+    "email_over_limit": false,
+    "tone": "warm + curious",
+    "tone_kind": "custom"
+  },
+  "checks": {
+    "doubleQuestions": 0,
+    "emailWords": 96,
+    "emailUnder120": true,
+    "questionCount": 5,
+    "questionsMentioningCompany": 4,
+    "tmay1Thanks": true,
+    "tmay2Thanks": true,
+    "tmay1Words": 143,
+    "tmay2Words": 261,
+    "addedPhrases1": 2,
+    "addedPhrases2": 7
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "N1",
+  "category": "normal",
+  "label": "Consultant moving into tech product management",
+  "mode": "after",
+  "status": 200,
+  "ms": 14191,
+  "request": {
+    "resumeText": "Priya Nair (sample)\nMBA Candidate, Class of 2028\nSenior Consultant, Fictional Advisory Partners, 2021-2026: led 4 digital transformation projects for retail clients; built a pricing dashboard used by 30 store managers\nB.S. Information Systems, 2021",
+    "personalStories": "I love turning messy data into tools people actually use. My favorite story is building a pricing dashboard that store managers kept asking for more features on.",
+    "myLinkedinText": "",
+    "name": "Daniel Cho (sample)",
+    "role": "Group Product Manager",
+    "company": "Northwind Software",
+    "pastExperience": "Consultant at Fictional Advisory Partners for 3 years, then joined Northwind Software as a PM and now leads the analytics product group.",
+    "connection": "Both worked at Fictional Advisory Partners (different years)",
+    "notes": "",
+    "linkedinText": "",
+    "tone": "Warm, Curious",
+    "targetRoles": "Product Manager roles at B2B software companies",
+    "careerGoal": "Move from consulting into product management and own a product end to end",
+    "wantToLearn": "How he made the jump from consulting to PM, and what skills he had to build first"
+  },
+  "response": {
+    "overlap_assessment": "There is real overlap: both Priya and Daniel worked at Fictional Advisory Partners (in different years), and Daniel moved from consulting into product management, which is the path Priya wants to take toward B2B software PM roles.",
+    "outreach_email": "Subject: Fellow Fictional Advisory Partners alum exploring the move into PM\n\nHi Daniel,\n\nI'm Priya Nair, an MBA candidate (Class of 2028) and a former Senior Consultant at Fictional Advisory Partners. I saw that you also worked there before joining Northwind Software as a PM, and that you now lead the analytics product group.\n\nI'm hoping to move from consulting into product management, and I'd love to hear how you made that jump. Would you have 20 minutes for a coffee chat in the coming weeks?\n\nThank you,\nPriya Nair",
+    "questions": [
+      "What was the hardest part of moving from consulting at Fictional Advisory Partners into your first PM role at Northwind Software?",
+      "Which skills did you have to build first after leaving consulting to succeed as a PM?",
+      "What advice would you give me, as a former Fictional Advisory Partners consultant who built a pricing dashboard used by 30 store managers, for showing PM hiring managers that I can own a product?",
+      "How has your role as Group Product Manager leading the analytics product group at Northwind Software changed the way you think about what you did as a consultant?",
+      "Given that I'm targeting PM roles at B2B software companies, what would you look for in a candidate coming out of consulting?"
+    ],
+    "tmay_1min": [
+      {
+        "text": "Thank you so much for taking the time to talk with me today.",
+        "added": true
+      },
+      {
+        "text": " I'm Priya Nair, an MBA candidate in the Class of 2028. Before business school, I spent five years as a Senior Consultant at Fictional Advisory Partners, from 2021 to 2026, where I led 4 digital transformation projects for retail clients. I also built a pricing dashboard used by 30 store managers, and my favorite part was that they kept asking for more features.",
+        "added": false
+      },
+      {
+        "text": " That experience is what got me excited about turning messy data into tools people actually use.",
+        "added": true
+      },
+      {
+        "text": " I want to move from consulting into product management and own a product end to end, ideally in Product Manager roles at B2B software companies.",
+        "added": false
+      },
+      {
+        "text": " I'm really curious about your path, since you were at Fictional Advisory Partners too before becoming a PM at Northwind Software.",
+        "added": true
+      },
+      {
+        "text": " What I'd most like to learn from you is how you made the jump from consulting to PM, and what skills you had to build first.",
+        "added": false
+      }
+    ],
+    "tmay_2min": [
+      {
+        "text": "Thank you so much for taking the time to talk with me today.",
+        "added": true
+      },
+      {
+        "text": " I'm Priya Nair, an MBA candidate in the Class of 2028. I studied Information Systems as an undergrad, graduating in 2021, and then joined Fictional Advisory Partners as a consultant. I stayed until 2026 and was a Senior Consultant, leading 4 digital transformation projects for retail clients.",
+        "added": false
+      },
+      {
+        "text": "\n\n",
+        "added": false
+      },
+      {
+        "text": "The story I'm proudest of is a pricing dashboard I built that 30 store managers used. I love turning messy data into tools people actually use, and what made that project special for me was that the store managers kept asking for more features.",
+        "added": false
+      },
+      {
+        "text": " Honestly, that pull from real users is what made me realize I wanted to do more than advise on a product.",
+        "added": true
+      },
+      {
+        "text": " It's what drew me toward building products myself.",
+        "added": true
+      },
+      {
+        "text": "\n\n",
+        "added": false
+      },
+      {
+        "text": "That's why I'm here for my MBA. My career goal is to move from consulting into product management and own a product end to end, and I'm targeting Product Manager roles at B2B software companies.",
+        "added": false
+      },
+      {
+        "text": " I find that goal really energizing, because it lets me keep working with data and customers while taking on real ownership.",
+        "added": true
+      },
+      {
+        "text": "\n\n",
+        "added": false
+      },
+      {
+        "text": "That's also why I was so happy to see your background. You worked at Fictional Advisory Partners as a consultant for 3 years, then joined Northwind Software as a PM, and now you lead the analytics product group.",
+        "added": false
+      },
+      {
+        "text": " I'm genuinely curious how that path unfolded for you, and it feels like a path I could learn a lot from.",
+        "added": true
+      },
+      {
+        "text": " What I'd most like to learn from you today is how you made the jump from consulting to PM, and what skills you had to build first.",
+        "added": false
+      },
+      {
+        "text": " I'd also welcome any advice you have for someone just starting down that road.",
+        "added": true
+      }
+    ],
+    "email_words": 90,
+    "email_over_limit": false,
+    "tone": "Warm, Curious",
+    "tone_kind": "suggested"
+  },
+  "checks": {
+    "doubleQuestions": 0,
+    "emailWords": 90,
+    "emailUnder120": true,
+    "questionCount": 5,
+    "questionsMentioningCompany": 3,
+    "tmay1Thanks": true,
+    "tmay2Thanks": true,
+    "tmay1Words": 164,
+    "tmay2Words": 289,
+    "addedPhrases1": 3,
+    "addedPhrases2": 6
+  }
+}

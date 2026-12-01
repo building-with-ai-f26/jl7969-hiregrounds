@@ -1,0 +1,152 @@
+{
+  "id": "N3",
+  "category": "normal",
+  "label": "Agency marketer targeting brand management",
+  "mode": "after",
+  "status": 200,
+  "ms": 11136,
+  "request": {
+    "resumeText": "Elena Ruiz (sample)\nMBA Candidate, Class of 2028\nAccount Manager, Kite & Lantern Agency (fictional), 2020-2026: managed campaigns for 3 snack brands; grew one client's social engagement 45%\nB.A. Communications, 2020",
+    "personalStories": "I grew up cooking with my grandmother and care a lot about food brands. I love consumer research interviews.",
+    "myLinkedinText": "Elena Ruiz (sample LinkedIn export)\nAccount Manager at Kite & Lantern Agency\nVolunteer: food bank marketing committee (2022-2025)",
+    "name": "Hannah Lee (sample)",
+    "role": "Brand Manager",
+    "company": "Bright Meadow Foods",
+    "pastExperience": "Worked at a creative agency for 2 years, then joined Bright Meadow Foods as an Associate Brand Manager and was promoted to Brand Manager on the granola line.",
+    "connection": "Introduced by a classmate",
+    "notes": "",
+    "linkedinText": "",
+    "tone": "Cheerful",
+    "targetRoles": "Associate Brand Manager at consumer packaged goods (CPG) companies",
+    "careerGoal": "Move from the agency side to the brand side and own a food brand's P&L someday",
+    "wantToLearn": "How she showed brand-side employers her agency experience was relevant"
+  },
+  "response": {
+    "overlap_assessment": "There is real overlap: both Elena and Hannah worked on the agency side and Hannah moved to the brand side, which is the move Elena wants to make, and both care about food brands. They were also introduced by a classmate. Hannah's LinkedIn wasn't provided, so Elena could add details about her granola work or any talks she has given.",
+    "outreach_email": "Subject: Coffee chat about moving from agency to brand side\n\nHi Hannah,\n\nA classmate introduced us, and I'd love to hear about your path. I'm an MBA candidate who spent six years as an account manager at Kite & Lantern Agency, working on campaigns for three snack brands. I want to move to the brand side, and your move from a creative agency to Associate Brand Manager and then Brand Manager at Bright Meadow Foods is exactly the path I'm curious about.\n\nWould you have 20 minutes for a coffee chat in the coming weeks? I'd especially like to hear how you showed brand-side employers that your agency experience was relevant.\n\nThank you,\nElena Ruiz",
+    "questions": [
+      "How did you show Bright Meadow Foods that your two years at a creative agency were relevant to an Associate Brand Manager role?",
+      "What part of your agency experience do you lean on most now as Brand Manager on the granola line?",
+      "What is one thing you would tell someone like me, who managed snack brand campaigns at an agency, to do before applying for Associate Brand Manager roles at CPG companies?",
+      "What changed most for you in the step from Associate Brand Manager to Brand Manager at Bright Meadow Foods?",
+      "How do you use consumer research to make decisions on the granola line?"
+    ],
+    "tmay_1min": [
+      {
+        "text": "Thank you so much for taking the time to meet with me today, Hannah. ",
+        "added": false
+      },
+      {
+        "text": "I'm really happy to be here! ",
+        "added": true
+      },
+      {
+        "text": "I'm an MBA candidate in the Class of 2028. Before business school, I was an account manager at Kite & Lantern Agency from 2020 to 2026, where I managed campaigns for three snack brands and grew one client's social engagement by 45%. I studied communications as an undergrad, and I also volunteered on a food bank marketing committee from 2022 to 2025. ",
+        "added": false
+      },
+      {
+        "text": "Food brands have always lit me up: ",
+        "added": true
+      },
+      {
+        "text": "I grew up cooking with my grandmother, and I love consumer research interviews. ",
+        "added": false
+      },
+      {
+        "text": "That's why I'm so excited about ",
+        "added": true
+      },
+      {
+        "text": "moving from the agency side to the brand side, targeting Associate Brand Manager roles at CPG companies, with the goal of owning a food brand's P&L someday. ",
+        "added": false
+      },
+      {
+        "text": "Your path is exactly the kind I'd love to follow, so I'm eager to hear ",
+        "added": true
+      },
+      {
+        "text": "how you showed brand-side employers your agency experience was relevant.",
+        "added": false
+      }
+    ],
+    "tmay_2min": [
+      {
+        "text": "Thank you so much for taking the time to meet with me today, Hannah. ",
+        "added": false
+      },
+      {
+        "text": "I've been looking forward to this conversation! ",
+        "added": true
+      },
+      {
+        "text": "I'm an MBA candidate in the Class of 2028, and I studied communications as an undergrad, graduating in 2020.\n\n",
+        "added": false
+      },
+      {
+        "text": "Before business school, I was an account manager at Kite & Lantern Agency from 2020 to 2026. I managed campaigns for three snack brands, and for one client, I grew social engagement by 45%. ",
+        "added": false
+      },
+      {
+        "text": "That work was a lot of fun, and it ",
+        "added": true
+      },
+      {
+        "text": "also gave me a close look at how food brands talk to their customers. Outside of work, I volunteered on a food bank marketing committee from 2022 to 2025.\n\n",
+        "added": false
+      },
+      {
+        "text": "Food has always been a big part of my life: ",
+        "added": true
+      },
+      {
+        "text": "I grew up cooking with my grandmother and care a lot about food brands. I also love consumer research interviews. ",
+        "added": false
+      },
+      {
+        "text": "Those two things light me up, and they point me toward the brand side.\n\n",
+        "added": true
+      },
+      {
+        "text": "My goal is to move from the agency side to the brand side and own a food brand's P&L someday. The role I'm targeting is Associate Brand Manager at CPG companies. ",
+        "added": false
+      },
+      {
+        "text": "I'm genuinely excited about that next step, and I'd love to learn from people who have already made it.\n\n",
+        "added": true
+      },
+      {
+        "text": "That's why I was so glad to be introduced to you by a classmate. You worked at a creative agency for two years, then joined Bright Meadow Foods as an Associate Brand Manager and were promoted to Brand Manager on the granola line. ",
+        "added": false
+      },
+      {
+        "text": "That's a wonderful path to learn from! ",
+        "added": true
+      },
+      {
+        "text": "The main thing I'd love to learn from you is how you showed brand-side employers your agency experience was relevant. ",
+        "added": false
+      },
+      {
+        "text": "I'd also love any advice you have for someone making the same move.",
+        "added": true
+      }
+    ],
+    "email_words": 115,
+    "email_over_limit": false,
+    "tone": "Cheerful",
+    "tone_kind": "suggested"
+  },
+  "checks": {
+    "doubleQuestions": 0,
+    "emailWords": 115,
+    "emailUnder120": true,
+    "questionCount": 5,
+    "questionsMentioningCompany": 4,
+    "tmay1Thanks": true,
+    "tmay2Thanks": true,
+    "tmay1Words": 160,
+    "tmay2Words": 289,
+    "addedPhrases1": 4,
+    "addedPhrases2": 7
+  }
+}

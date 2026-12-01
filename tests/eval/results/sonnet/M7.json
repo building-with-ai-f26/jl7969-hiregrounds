@@ -1,0 +1,132 @@
+{
+  "id": "M7",
+  "category": "messy",
+  "label": "Very little information about the contact and the student",
+  "mode": "after",
+  "status": 200,
+  "ms": 9480,
+  "request": {
+    "resumeText": "Kim Alvarez (sample)\nMBA Candidate, Class of 2028\nAnalyst, 2023-2026",
+    "personalStories": "",
+    "myLinkedinText": "",
+    "name": "Jo (sample)",
+    "role": "PM",
+    "company": "a startup",
+    "pastExperience": "",
+    "connection": "",
+    "notes": "",
+    "linkedinText": "",
+    "tone": "",
+    "targetRoles": "",
+    "careerGoal": "",
+    "wantToLearn": ""
+  },
+  "response": {
+    "overlap_assessment": "There is very little verifiable overlap: Kim is an MBA candidate and former analyst, and Jo is a PM at an unnamed startup, with no stated connection. To strengthen this, Kim could add a career goal, target roles, details on what the analyst role involved, the startup's name, Jo's background, and how they are connected.",
+    "outreach_email": "Subject: Coffee chat request from an MBA candidate\n\nHi Jo,\n\nI'm Kim Alvarez, an MBA candidate in the Class of 2028 and a former analyst. I'm curious about your path to product management and what your work as a PM at a startup looks like day to day.\n\nWould you have 20 minutes for a coffee chat in the next few weeks? I'd welcome any advice you can share, and I'm happy to work around your schedule.\n\nBest,\nKim Alvarez",
+    "questions": [
+      "What does a typical week look like for you as a PM at your startup?",
+      "What advice would you give an MBA candidate with an analyst background who is exploring product management?",
+      "How did the stage of your startup shape the scope of your role as a PM?",
+      "What skills from an analyst background have proven most useful in your PM work at your startup?",
+      "What is one thing you wish you had known before taking on a PM role at a startup?"
+    ],
+    "tmay_1min": [
+      {
+        "text": "Thank you for taking the time to speak with me today. ",
+        "added": false
+      },
+      {
+        "text": "I'm Kim Alvarez, an MBA candidate in the Class of 2028. Before business school, I worked as an analyst from 2023 to 2026. ",
+        "added": false
+      },
+      {
+        "text": "I'm still defining my specific career goals and target roles, ",
+        "added": true
+      },
+      {
+        "text": "and I'm approaching this conversation with a professional focus on learning about product management as a path. ",
+        "added": true
+      },
+      {
+        "text": "That is why I wanted to speak with you, since you work as a PM at a startup. ",
+        "added": false
+      },
+      {
+        "text": "I'd like to learn what your day-to-day work involves, how your role is structured at a startup, and what advice you would offer someone with my background who is considering a similar path. ",
+        "added": true
+      },
+      {
+        "text": "I appreciate your perspective.",
+        "added": true
+      }
+    ],
+    "tmay_2min": [
+      {
+        "text": "Thank you for taking the time to speak with me today. ",
+        "added": false
+      },
+      {
+        "text": "I'm Kim Alvarez, an MBA candidate in the Class of 2028. Before business school, I worked as an analyst from 2023 to 2026. ",
+        "added": false
+      },
+      {
+        "text": "That experience gave me a foundation that I'm now building on through my MBA studies. ",
+        "added": true
+      },
+      {
+        "text": "I'm still defining my specific career goals and target roles, ",
+        "added": true
+      },
+      {
+        "text": "and I'm approaching this stage in a deliberate and professional way, ",
+        "added": true
+      },
+      {
+        "text": "which is why conversations like this one are valuable to me. ",
+        "added": true
+      },
+      {
+        "text": "You work as a PM at a startup, ",
+        "added": false
+      },
+      {
+        "text": "and I'm interested in understanding how someone arrives at that kind of role and what the work looks like in practice. ",
+        "added": true
+      },
+      {
+        "text": "I'd like to hear how you think about the responsibilities of a PM in a startup environment, and what you consider most important for someone to be successful in it. ",
+        "added": true
+      },
+      {
+        "text": "I'd also value your advice on how someone with an analyst background and an MBA can position themselves if they are considering product management. ",
+        "added": true
+      },
+      {
+        "text": "Specifically, I'd like to learn what a typical week looks like for you, what skills you rely on most, and what you wish you had known before stepping into your role. ",
+        "added": true
+      },
+      {
+        "text": "Thank you again for your time. I'm looking forward to the conversation.",
+        "added": true
+      }
+    ],
+    "email_words": 80,
+    "email_over_limit": false,
+    "tone": "Professional",
+    "tone_kind": "default"
+  },
+  "checks": {
+    "doubleQuestions": 0,
+    "emailWords": 80,
+    "emailUnder120": true,
+    "questionCount": 5,
+    "questionsMentioningCompany": 4,
+    "tmay1Thanks": true,
+    "tmay2Thanks": true,
+    "tmay1Words": 116,
+    "tmay2Words": 207,
+    "addedPhrases1": 4,
+    "addedPhrases2": 9
+  }
+}

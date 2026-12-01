@@ -1,0 +1,136 @@
+{
+  "id": "N5",
+  "category": "normal",
+  "label": "Hospital operations manager targeting healthcare strategy",
+  "mode": "after",
+  "status": 200,
+  "ms": 29087,
+  "request": {
+    "resumeText": "Aisha Bello (sample)\nMBA Candidate, Class of 2028\nOperations Manager, Riverside Community Hospital (fictional), 2019-2026: reduced ER wait times 18% by redesigning triage scheduling; managed a team of 12\nB.S. Nursing, 2015",
+    "personalStories": "I started as a nurse and still think about patients first. I want my next role to change how care is delivered at scale.",
+    "myLinkedinText": "",
+    "name": "Rahul Mehta (sample)",
+    "role": "Director of Strategy",
+    "company": "Mercy Peak Health",
+    "pastExperience": "Healthcare consultant at Lumen Consulting for 6 years, then joined Mercy Peak Health to lead system-wide strategy.",
+    "connection": "Spoke at our healthcare club event; I asked a question afterward",
+    "notes": "",
+    "linkedinText": "",
+    "tone": "Humble",
+    "targetRoles": "Strategy roles at health systems or healthcare consulting firms",
+    "careerGoal": "Move from running one hospital's operations to shaping strategy across a health system",
+    "wantToLearn": "How clinical operations experience translates into strategy work"
+  },
+  "response": {
+    "overlap_assessment": "The real overlap is the healthcare focus and Rahul's path from consulting at Lumen Consulting to leading system-wide strategy at Mercy Peak Health, which is close to the move Aisha wants to make. They also have a direct connection: he spoke at the healthcare club event and she asked him a question afterward. They share no employer or clinical background.",
+    "outreach_email": "Subject: Coffee chat after the healthcare club event\n\nDear Rahul,\n\nI'm Aisha Bello, an MBA candidate who asked you a question after your talk at our healthcare club event. I was an Operations Manager at Riverside Community Hospital, and I'm aiming for strategy roles at health systems or healthcare consulting firms.\n\nYour path from Lumen Consulting to leading system-wide strategy at Mercy Peak Health is the kind of move I'm trying to understand. Would you have 20 minutes for a coffee chat in the coming weeks? I'd especially like to hear how clinical operations experience translates into strategy work.\n\nBest,\nAisha Bello",
+    "questions": [
+      "At Mercy Peak Health, where have you found clinical operations experience most useful when shaping system-wide strategy?",
+      "When you moved from Lumen Consulting to lead system-wide strategy at Mercy Peak Health, which consulting skill carried over most?",
+      "What advice would you give someone coming from running a hospital's operations who wants to be taken seriously in strategy work?",
+      "How do you keep frontline care realities in view when setting strategy across Mercy Peak Health?",
+      "Looking at your path from Lumen Consulting to Mercy Peak Health, what would you advise me to prioritize during my MBA to move toward system-level strategy?"
+    ],
+    "tmay_1min": [
+      {
+        "text": "Thank you for taking the time to talk with me today.",
+        "added": false
+      },
+      {
+        "text": " I really appreciate it.",
+        "added": true
+      },
+      {
+        "text": " I'm Aisha Bello, an MBA candidate in the class of 2028. I started as a nurse, with a B.S. in Nursing in 2015, and I still think about patients first. From 2019 to 2026 I was an Operations Manager at Riverside Community Hospital, where I managed a team of 12 and reduced ER wait times 18% by redesigning triage scheduling.",
+        "added": false
+      },
+      {
+        "text": " I want my next role to change how care is delivered at scale, so I'm aiming for strategy roles at health systems or healthcare consulting firms, moving from running one hospital's operations to shaping strategy across a health system.",
+        "added": false
+      },
+      {
+        "text": " I'm still early in understanding what that leap really takes.",
+        "added": true
+      },
+      {
+        "text": " I'd love to learn how clinical operations experience translates into strategy work, especially given your path from Lumen Consulting to leading system-wide strategy at Mercy Peak Health.",
+        "added": false
+      }
+    ],
+    "tmay_2min": [
+      {
+        "text": "Thank you for taking the time to talk with me today.",
+        "added": false
+      },
+      {
+        "text": " I really appreciate it, and I'm hoping to learn far more than I can offer.",
+        "added": true
+      },
+      {
+        "text": "\n\nI'm Aisha Bello, an MBA candidate in the class of 2028. I started as a nurse, earning my B.S. in Nursing in 2015, and I still think about patients first.",
+        "added": false
+      },
+      {
+        "text": " That perspective has stayed with me, even if it's a modest starting point.",
+        "added": true
+      },
+      {
+        "text": "\n\nFrom 2019 to 2026, I was an Operations Manager at Riverside Community Hospital. I managed a team of 12, and I reduced ER wait times 18% by redesigning triage scheduling.",
+        "added": false
+      },
+      {
+        "text": " I'm proud of that result, but I'm aware it came from seeing just one hospital up close, and I have a lot to learn about the bigger picture.",
+        "added": true
+      },
+      {
+        "text": "\n\nWhat I want now is to move from running one hospital's operations to shaping strategy across a health system. I want my next role to change how care is delivered at scale, and I'm targeting strategy roles at health systems or healthcare consulting firms.",
+        "added": false
+      },
+      {
+        "text": " Honestly, I'm not sure I know yet what it takes to make that jump.",
+        "added": true
+      },
+      {
+        "text": "\n\nWe connected when you spoke at our healthcare club event, and I asked a question afterward.",
+        "added": false
+      },
+      {
+        "text": " Your path stood out to me, and I'm grateful for the chance to hear more.",
+        "added": true
+      },
+      {
+        "text": " You were a healthcare consultant at Lumen Consulting for 6 years, then joined Mercy Peak Health to lead system-wide strategy.",
+        "added": false
+      },
+      {
+        "text": " Most of all, I'd like to learn",
+        "added": true
+      },
+      {
+        "text": " how clinical operations experience translates into strategy work.",
+        "added": false
+      },
+      {
+        "text": " I'm happy to listen.",
+        "added": true
+      }
+    ],
+    "email_words": 102,
+    "email_over_limit": false,
+    "tone": "Humble",
+    "tone_kind": "suggested"
+  },
+  "checks": {
+    "doubleQuestions": 0,
+    "emailWords": 102,
+    "emailUnder120": true,
+    "questionCount": 5,
+    "questionsMentioningCompany": 4,
+    "tmay1Thanks": true,
+    "tmay2Thanks": true,
+    "tmay1Words": 151,
+    "tmay2Words": 255,
+    "addedPhrases1": 2,
+    "addedPhrases2": 7
+  }
+}
