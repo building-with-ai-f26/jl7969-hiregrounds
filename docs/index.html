@@ -283,6 +283,23 @@
         <p>Opens with "Thank you for taking the time to chat with me, Hannah," covers her agency background, says she's targeting Associate Brand Manager roles in CPG with the goal of owning a food brand's P&amp;L, and ends with what she wants to learn: how Hannah showed brand-side employers that her agency experience was relevant.</p>
       </div>
 
+      <h3>Model Switch: Sonnet 5.5 vs. Opus 5.5 (Dec 1)</h3>
+      <p>To bring the cost down, I re-ran the same 10 cases on Claude Sonnet 5.5, which costs half as much per token as Opus 5.5. Sonnet's first run lost 4 points to small grounding slips: two emails described past jobs as current ("I'm an account manager at…"), and one intro stretched a personal story. I added three prompt rules (past jobs in the past tense, retell stories as given and highlight any added framing, no generic "typical week" questions) and ran it again.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th class="num">Opus 5.5</th><th class="num">Sonnet 5.5</th><th class="num">Sonnet 5.5 + new rules</th></tr></thead>
+          <tbody>
+            <tr><td>Rubric score</td><td class="num">96/100</td><td class="num">92/100</td><td class="num"><span class="up">97/100</span></td></tr>
+            <tr><td>R1 Grounded</td><td class="num">20/20</td><td class="num">17/20</td><td class="num">20/20</td></tr>
+            <tr><td>R5 Question quality</td><td class="num">17/20</td><td class="num">16/20</td><td class="num">18/20</td></tr>
+            <tr><td>Double questions</td><td class="num">0 of 50</td><td class="num">0 of 50</td><td class="num">0 of 50</td></tr>
+            <tr><td>Average time per generation</td><td class="num">48 s</td><td class="num">20 s</td><td class="num"><span class="up">21 s</span></td></tr>
+            <tr class="total"><td>Cost per generation</td><td class="num">~$0.12</td><td class="num">~$0.03</td><td class="num"><span class="up">~$0.035</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Decision:</strong> the live app now runs Sonnet 5.5 with the new rules: about the same quality as Opus at under a third of the cost and less than half the wait. Each setup was run once on 10 cases, so I read the 1-point lead over Opus as a tie, not a win.</p>
+
       <h3>Outside Review</h3>
       <p>An MBA student outside the class tried the improved app with their own bare-bones info:</p>
       <ul>
@@ -319,7 +336,7 @@
         <li><strong>Transparency for tone (added Nov 15):</strong> students can pick or type a tone for their intros, like "warm but concise." The intros come back with every phrase the AI added for tone or flow highlighted in amber, so it's clear what is a fact and what is framing. A tone that wouldn't land well, like "furious," gets pushback and suggested alternatives instead of output. Nov 15 real run, checked by hand: all 13 highlighted phrases were feelings or framing, and all unhighlighted text traced back to an input.</li>
         <li><strong>Usage signal in PostHog:</strong> how often students copy a section after generating ("output copied" ÷ "prep generated"). Copying suggests they trust the text enough to use it.</li>
       </ul>
-      <p><strong>Simple Architecture (v3, live):</strong> [Visitor's browser: resumes, stories, LinkedIn text, and chat tracker saved in the browser] → [Node/Express server on Render: reads PDFs in memory, rate limits, builds the prompt, stores nothing] → [Claude Opus 5.5 via the Claude API: returns a fixed JSON format] → [Overlap check, email, 5 questions, and 1- and 2-minute intros, each with a Copy button]</p>
+      <p><strong>Simple Architecture (v3, live):</strong> [Visitor's browser: resumes, stories, LinkedIn text, and chat tracker saved in the browser] → [Node/Express server on Render: reads PDFs in memory, rate limits, builds the prompt, stores nothing] → [Claude Sonnet 5.5 via the Claude API (switched from Opus 5.5 on Dec 1): returns a fixed JSON format] → [Overlap check, email, 5 questions, and 1- and 2-minute intros, each with a Copy button]</p>
       <p><strong>How it works:</strong> Each visitor's profile and chat tracker are saved in their own browser, never on the server. When they click "Generate," the browser sends the chosen resume and the contact's details to the server, which sends one request to Claude with strict fact rules, checks that the email is under 120 words (asking Claude to shorten it if not), and returns the results without saving anything. The API key stays on the server. PostHog records pageviews, clicks, and session replays with all text and inputs masked.</p>
 
       <h3>PRD v3: Hosting, Data, and Security Choices (Build 3)</h3>
@@ -345,11 +362,11 @@
       <div class="grid-2">
         <div class="stat-box">
           <div class="stat-label">Cumulative Build Spend</div>
-          <div class="stat-value">~$2.32 (Claude API: $0.22 through Nov 22, plus about $2.10 for the two 10-case eval runs on Nov 26; Render free)</div>
+          <div class="stat-value">~$3.00 (Claude API: $0.22 through Nov 22, about $2.10 for the two Opus eval runs on Nov 26, and about $0.68 for the two Sonnet eval runs on Dec 1; Render free)</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Est. Cost Per User Run</div>
-          <div class="stat-value">~$0.12 (Claude Opus 5.5, Build 4 prompt)</div>
+          <div class="stat-value">~$0.035 (Claude Sonnet 5.5, medium effort; was ~$0.12 on Opus 5.5)</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">User Evidence (Analytics from Build 2)</div>
@@ -412,6 +429,8 @@
       <div class="log-entry">
         <h3>Build 5 · Ship.installer: Launch Ops, Rollback Check & 2-Min Video (Due Dec 7)</h3>
         <ul>
+          <li><strong>Model switch (Dec 1):</strong> moved from Claude Opus 5.5 to Claude Sonnet 5.5 after re-running the 10-case eval: 97/100 with three new prompt rules (Opus: 96), at about $0.035 and 21 seconds per run instead of $0.12 and 48 seconds. Details in the <a href="#eval">eval section</a>.</li>
+          <li><strong>Security check (Dec 1):</strong> added a repeatable test showing the rate limits can't be dodged by faking the visitor's IP header: 15 requests with 15 different fake IPs still got exactly 10 through. The test fails if the app is ever set to trust that header blindly.</li>
           <li><strong>Launch Ops & Safety:</strong> [Verified no exposed keys, set spend cap, tested 2-minute rollback]</li>
           <li><strong>2-Minute Video & Final Polish:</strong> [Link/embed above]</li>
           <li><strong>Cost & time this week:</strong> $[0.00] · [0] hours</li>
