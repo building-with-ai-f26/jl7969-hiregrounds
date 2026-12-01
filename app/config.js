@@ -1,16 +1,19 @@
 // Change the model here. This is the only place it is set.
-// Options include 'claude-opus-5-5' (best writing) and 'claude-haiku-5-5' (cheapest).
+// Options include 'claude-opus-5-5' (best writing), 'claude-sonnet-5-5' (about half Opus's price),
+// and 'claude-haiku-5-5' (cheapest). Re-run the eval in tests/eval after switching.
 // If you change MODEL, also update PRICE_PER_MILLION so the cost log stays accurate.
 module.exports = {
-  MODEL: 'claude-opus-5-5',
+  MODEL: 'claude-sonnet-5-5',
 
   // How much Claude reasons before answering: 'low', 'medium', or 'high'.
   // Higher can improve quality but costs more and takes longer.
+  // Set it explicitly: Sonnet 5.5 defaults to 'high' if this is left out.
   EFFORT: 'medium',
 
   // USD per 1M tokens, used to estimate the cost of each generation.
-  // Claude Opus 5.5: input 4, output 20. Claude Haiku 5.5: input 0.1, output 0.5.
-  PRICE_PER_MILLION: { input: 4, output: 20 },
+  // Claude Opus 5.5: input 4, output 20. Claude Sonnet 5.5: input 2, output 10.
+  // Claude Haiku 5.5: input 0.1, output 0.5.
+  PRICE_PER_MILLION: { input: 2, output: 10 },
 
   MAX_EMAIL_WORDS: 120,
 
