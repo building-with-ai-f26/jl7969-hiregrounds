@@ -1,7 +1,6 @@
 // Coffee chat prep page: who you're meeting, tone, Generate, and results.
 let profile = null;
 
-wireOpenButton($('their-linkedin-url'), $('open-their-linkedin'));
 
 function renderResumeSelect(next) {
   profile = next;
@@ -291,6 +290,41 @@ function addCard({ title, tab, text, list, segments, legend, note, noteIsError }
   $('cards').append(card);
 }
 
+// ---------- Loading bar while generating ----------
+
+// Claude doesn't report progress, so the bar is an estimate: it eases toward 92% (most runs take
+// 10-35 seconds), names the step it's likely on, and jumps to 100% when the prep arrives.
+const PROGRESS_STEPS = [
+  [0, 'Reading your profile and their background...'],
+  [25, 'Finding the real overlap between you...'],
+  [50, 'Writing your outreach email and questions...'],
+  [72, 'Shaping your intros in your tone...'],
+  [88, 'Almost done, checking the facts...'],
+];
+let progressTimer = null;
+
+function setProgress(percent) {
+  const value = Math.round(percent);
+  $('gen-progress-fill').style.width = `${value}%`;
+  document.querySelector('.gen-progress-bar').setAttribute('aria-valuenow', String(value));
+  const step = PROGRESS_STEPS.filter(([at]) => value >= at).pop();
+  if (step) $('gen-progress-text').textContent = step[1];
+}
+
+function startProgress() {
+  const startedAt = Date.now();
+  $('gen-progress').hidden = false;
+  setProgress(0);
+  clearInterval(progressTimer);
+  progressTimer = setInterval(() => setProgress(92 * (1 - Math.exp(-(Date.now() - startedAt) / 12000))), 200);
+}
+
+function stopProgress() {
+  clearInterval(progressTimer);
+  setProgress(100);
+  setTimeout(() => { $('gen-progress').hidden = true; }, 400);
+}
+
 $('contact-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!stepOneValid()) {
@@ -316,7 +350,8 @@ $('contact-form').addEventListener('submit', async (event) => {
   const button = $('generate');
   button.disabled = true;
   button.classList.add('is-loading');
-  setMessage($('generate-message'), 'Generating. This can take up to 30 seconds.');
+  setMessage($('generate-message'), '');
+  startProgress();
   const startedAt = Date.now();
   const usedTheirLinkedin = Boolean($('their-linkedin-text').value.trim());
   try {
@@ -393,6 +428,7 @@ $('contact-form').addEventListener('submit', async (event) => {
   } finally {
     button.disabled = false;
     button.classList.remove('is-loading');
+    stopProgress();
   }
 });
 
@@ -451,7 +487,7 @@ $('add-to-tracker').addEventListener('click', () => {
     $('chat-id').value = chat.id;
     track('chat added', { status: 'To reach out', from: 'prep page' });
     showTrackerCta();
-    $('tracker-cta-text').textContent = `Added ${chat.name} to your coffee chat tracker.`;
+    $('tracker-cta-text').textContent = `Added ${chat.name} to your tracker. Add the date you reached out there, and Hire Grounds will recommend when to follow up.`;
   } catch (err) {
     $('tracker-cta-text').textContent = err.message;
   } finally {

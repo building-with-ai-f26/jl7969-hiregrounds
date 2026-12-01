@@ -158,7 +158,9 @@ function buildChat(input, existing = {}) {
     company: text(input.company, 100),
     role: text(input.role, 100),
     status: CHAT_STATUSES.includes(input.status) ? input.status : 'To reach out',
-    nextChatDate: cleanDay(input.nextChatDate, 'Next chat date'),
+    reachedOutDate: cleanDay(input.reachedOutDate !== undefined ? input.reachedOutDate : existing.reachedOutDate, 'Reached out date'),
+    // Older entries had a next chat date; the form no longer asks for it, so keep what's saved.
+    nextChatDate: cleanDay(input.nextChatDate !== undefined ? input.nextChatDate : existing.nextChatDate, 'Next chat date'),
     lastChatDate: cleanDay(input.lastChatDate, 'Last chat date'),
     followUpDate: cleanDay(input.followUpDate, 'Follow-up date'),
     howConnected: text(input.howConnected, 300),
@@ -215,9 +217,64 @@ const dayLabel = (key) => {
   return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: y === new Date().getFullYear() ? undefined : 'numeric' });
 };
 
-// Upcoming: a future chat date. Follow-up: marked as needed, or the follow-up date has arrived. Met: completed or has a last-chat date.
-const isUpcoming = (c) => c.status !== 'Completed' && Boolean(c.nextChatDate) && c.nextChatDate >= todayKey();
-const needsFollowUp = (c) => c.status === 'Follow-up needed' || (Boolean(c.followUpDate) && c.followUpDate <= todayKey() && c.status !== 'Completed');
+// Upcoming: a scheduled chat. Follow-up: marked as needed, or the follow-up date (set or recommended) has arrived. Met: completed or has a last-chat date.
+// ---------- Recommended follow-up date ----------
+// After reaching out, follow up after FOLLOW_UP_BUSINESS_DAYS working days, skipping weekends and
+// US federal holidays (a holiday on a Saturday is observed Friday, on a Sunday the next Monday).
+const FOLLOW_UP_BUSINESS_DAYS = 5;
+const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const nthWeekday = (year, month, weekday, n) => {
+  const d = new Date(year, month, 1);
+  d.setDate(1 + ((weekday - d.getDay() + 7) % 7) + (n - 1) * 7);
+  return d;
+};
+const lastWeekday = (year, month, weekday) => {
+  const d = new Date(year, month + 1, 0);
+  d.setDate(d.getDate() - ((d.getDay() - weekday + 7) % 7));
+  return d;
+};
+const observed = (d) => {
+  if (d.getDay() === 6) d.setDate(d.getDate() - 1);
+  else if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+  return d;
+};
+const holidayCache = {};
+function usHolidays(year) {
+  if (!holidayCache[year]) {
+    holidayCache[year] = new Set([
+      observed(new Date(year, 0, 1)), // New Year's Day
+      nthWeekday(year, 0, 1, 3), // Martin Luther King Jr. Day
+      nthWeekday(year, 1, 1, 3), // Presidents' Day
+      lastWeekday(year, 4, 1), // Memorial Day
+      observed(new Date(year, 5, 19)), // Juneteenth
+      observed(new Date(year, 6, 4)), // Independence Day
+      nthWeekday(year, 8, 1, 1), // Labor Day
+      nthWeekday(year, 9, 1, 2), // Columbus Day / Indigenous Peoples' Day
+      observed(new Date(year, 10, 11)), // Veterans Day
+      nthWeekday(year, 10, 4, 4), // Thanksgiving
+      observed(new Date(year, 11, 25)), // Christmas Day
+      observed(new Date(year + 1, 0, 1)), // next New Year's Day, when it's observed on Dec 31
+    ].map(dayKey));
+  }
+  return holidayCache[year];
+}
+const isWorkday = (d) => d.getDay() !== 0 && d.getDay() !== 6 && !usHolidays(d.getFullYear()).has(dayKey(d));
+function recommendedFollowUp(reachedOutKey) {
+  if (!reachedOutKey) return '';
+  const [y, m, day] = reachedOutKey.split('-').map(Number);
+  const d = new Date(y, m - 1, day);
+  for (let added = 0; added < FOLLOW_UP_BUSINESS_DAYS;) {
+    d.setDate(d.getDate() + 1);
+    if (isWorkday(d)) added += 1;
+  }
+  return dayKey(d);
+}
+// The follow-up date the person set, or the recommended one while they wait for a reply.
+const followUpDue = (c) => c.followUpDate || (c.status === 'Reached out' ? recommendedFollowUp(c.reachedOutDate) : '');
+
+// Upcoming: a chat is scheduled (or an older entry has a future chat date).
+const isUpcoming = (c) => c.status === 'Scheduled' || (c.status !== 'Completed' && Boolean(c.nextChatDate) && c.nextChatDate >= todayKey());
+const needsFollowUp = (c) => c.status === 'Follow-up needed' || (c.status !== 'Completed' && Boolean(followUpDue(c)) && followUpDue(c) <= todayKey());
 const hasMet = (c) => c.status === 'Completed' || Boolean(c.lastChatDate);
 
 // Marks the current page in the header navigation.

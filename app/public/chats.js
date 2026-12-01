@@ -17,9 +17,9 @@ function render() {
     (!query || [c.name, c.company, c.role, c.notes, c.howConnected, c.email].join(' ').toLowerCase().includes(query)));
 
   // Each person appears once, in the first group that fits.
-  const upcoming = visible.filter(isUpcoming).sort((a, b) => a.nextChatDate.localeCompare(b.nextChatDate));
+  const upcoming = visible.filter(isUpcoming).sort((a, b) => (a.nextChatDate || '9999').localeCompare(b.nextChatDate || '9999'));
   const followUps = visible.filter((c) => !isUpcoming(c) && needsFollowUp(c))
-    .sort((a, b) => (a.followUpDate || '9999').localeCompare(b.followUpDate || '9999'));
+    .sort((a, b) => (followUpDue(a) || '9999').localeCompare(followUpDue(b) || '9999'));
   const rest = visible.filter((c) => !isUpcoming(c) && !needsFollowUp(c))
     .sort((a, b) => (b.lastChatDate || b.updatedAt).localeCompare(a.lastChatDate || a.updatedAt));
 
@@ -75,9 +75,14 @@ function chatCard(chat) {
   card.append(top);
 
   const facts = [];
-  if (chat.nextChatDate) facts.push(['Next chat', dayLabel(chat.nextChatDate) + (chat.nextChatDate === todayKey() ? ' (today)' : '')]);
+  if (chat.reachedOutDate) facts.push(['Reached out', dayLabel(chat.reachedOutDate)]);
+  if (chat.nextChatDate && chat.nextChatDate >= todayKey()) facts.push(['Next chat', dayLabel(chat.nextChatDate) + (chat.nextChatDate === todayKey() ? ' (today)' : '')]);
   if (chat.lastChatDate) facts.push(['Last chat', dayLabel(chat.lastChatDate)]);
-  if (chat.followUpDate) facts.push(['Follow up by', dayLabel(chat.followUpDate) + (chat.followUpDate < todayKey() && chat.status !== 'Completed' ? ' (overdue)' : '')]);
+  const due = followUpDue(chat);
+  if (due) {
+    const late = due < todayKey() && chat.status !== 'Completed' ? ' (overdue)' : '';
+    facts.push([chat.followUpDate ? 'Follow up by' : 'Recommended follow-up', dayLabel(due) + late]);
+  }
   if (chat.howConnected) facts.push(['Connected via', chat.howConnected]);
   facts.push(['Thank-you', chat.thankYouSent ? 'Sent' : 'Not yet']);
   const dl = document.createElement('dl');
@@ -127,8 +132,8 @@ function chatCard(chat) {
   }
   const edit = document.createElement('button');
   edit.type = 'button';
-  edit.className = 'secondary small';
-  edit.textContent = 'Edit';
+  edit.className = 'small edit-button';
+  edit.textContent = 'Edit details';
   edit.addEventListener('click', () => openChatEditor(chat));
   const del = document.createElement('button');
   del.type = 'button';
@@ -142,17 +147,42 @@ function chatCard(chat) {
 
 // ---------- Editor ----------
 
+// Reached out date -> recommended follow-up date. It fills "Follow up by" unless the person typed their own date.
+let lastRecommended = '';
+function updateFollowUpHint() {
+  const rec = recommendedFollowUp($('chat-reached-out').value);
+  $('follow-up-hint').textContent = rec
+    ? `Recommended: ${dayLabel(rec)}, ${FOLLOW_UP_BUSINESS_DAYS} business days after you reached out (skips weekends and US holidays).`
+    : 'Add the date you reached out to get a recommended follow-up date.';
+}
+$('chat-reached-out').addEventListener('input', () => {
+  const rec = recommendedFollowUp($('chat-reached-out').value);
+  const followUp = $('chat-follow-up');
+  if (!followUp.value || followUp.value === lastRecommended) followUp.value = rec;
+  lastRecommended = rec;
+  updateFollowUpHint();
+});
+// Marking someone "Reached out" with no date fills in today.
+$('chat-status').addEventListener('change', () => {
+  if ($('chat-status').value === 'Reached out' && !$('chat-reached-out').value) {
+    $('chat-reached-out').value = todayKey();
+    $('chat-reached-out').dispatchEvent(new Event('input'));
+  }
+});
+
 function openChatEditor(chat = null) {
   editingChatId = chat ? chat.id : null;
   const form = $('chat-editor');
   form.reset();
   $('chat-editor-title').textContent = chat ? `Edit ${chat.name}` : 'Add a Person';
   if (chat) {
-    for (const key of ['name', 'role', 'company', 'email', 'linkedinUrl', 'status', 'nextChatDate', 'lastChatDate', 'followUpDate', 'howConnected', 'notes']) {
+    for (const key of ['name', 'role', 'company', 'email', 'linkedinUrl', 'status', 'reachedOutDate', 'lastChatDate', 'followUpDate', 'howConnected', 'notes']) {
       form.elements[key].value = chat[key] || '';
     }
     form.elements.thankYouSent.checked = Boolean(chat.thankYouSent);
   }
+  lastRecommended = recommendedFollowUp(form.elements.reachedOutDate.value);
+  updateFollowUpHint();
   setMessage($('chat-editor-message'), '');
   form.hidden = false;
   $('add-chat').hidden = true;

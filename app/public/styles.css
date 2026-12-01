@@ -722,3 +722,43 @@ label.checkbox input { width: auto; margin: 0; }
   .info-tip { position: static; }
   .info-tip-text { left: 0; right: 0; width: auto; transform: none; }
 }
+
+/* ---------- Generating: loading bar ---------- */
+.gen-progress { margin-top: 14px; }
+.gen-progress-bar {
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid var(--blue-line);
+  border-radius: 999px;
+  background: var(--blue-soft);
+}
+.gen-progress-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #8b5cf6);
+  transition: width 0.3s ease;
+}
+.gen-progress .hint { margin: 6px 0 0; font-size: 0.82rem; }
+@media (prefers-reduced-motion: reduce) { .gen-progress-bar span { transition: none; } }
+
+/* Resume picker at the end of step 1 */
+.resume-pick { margin-top: 4px; padding-top: 14px; border-top: 1px dashed var(--line); }
+
+/* "Optional, but strongly encouraged" tag on a field label */
+.optional-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+
+/* Tracker: a clear Edit button on each person */
+button.edit-button { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+button.edit-button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }

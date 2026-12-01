@@ -65,26 +65,17 @@
 
         <fieldset class="form-step" data-step="1">
         <legend class="step-title">Who you're meeting</legend>
-        <div class="label-row">
-          <label for="resume-select">Your resume for this chat</label>
-          <a class="text-link" href="/profile">Edit your profile</a>
-        </div>
-        <p class="hint field-hint">The saved resume to tailor your email and intros from.</p>
-        <select id="resume-select" name="resumeId"></select>
         <div class="row">
           <label>Name <input name="name" required></label>
           <label>Role <input name="role" required></label>
           <label>Company <input name="company" required></label>
         </div>
         <label>Their LinkedIn URL
-          <span class="input-with-button">
-            <input id="their-linkedin-url" name="linkedinUrl" placeholder="linkedin.com/in/their-name" autocomplete="off">
-            <a id="open-their-linkedin" class="button secondary" target="_blank" rel="noopener noreferrer">Open</a>
-          </span>
+          <input id="their-linkedin-url" name="linkedinUrl" placeholder="linkedin.com/in/their-name" autocomplete="off">
         </label>
         <div class="file-field">
           <label for="their-linkedin-file">Their LinkedIn PDF
-            <span class="hint">Optional. On their LinkedIn profile, click More, then Save to PDF.</span>
+            <span class="hint">Optional. On their LinkedIn profile, click <strong>More</strong> → <strong>Save to PDF</strong>, then upload the file here.</span>
           </label>
           <input type="file" id="their-linkedin-file" accept="application/pdf,.pdf">
           <div id="their-linkedin-preview" class="preview" hidden>
@@ -94,6 +85,14 @@
             </label>
             <button type="button" class="link-button" id="their-linkedin-remove">Remove their LinkedIn PDF</button>
           </div>
+        </div>
+        <div class="resume-pick">
+        <div class="label-row">
+          <label for="resume-select">Your resume for this chat</label>
+          <a class="text-link" href="/profile">Edit your profile</a>
+        </div>
+        <p class="hint field-hint">The saved resume to tailor your email and intros from.</p>
+        <select id="resume-select" name="resumeId"></select>
         </div>
         <div class="step-nav">
           <button type="button" class="step-next" data-go="2">Next: Context</button>
@@ -134,6 +133,10 @@
           <button type="button" class="secondary step-back" data-go="2">Back</button>
           <button type="submit" id="generate">Generate prep</button>
         </div>
+        <div class="gen-progress" id="gen-progress" hidden>
+          <div class="gen-progress-bar" role="progressbar" aria-label="Generating your prep" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="gen-progress-fill"></span></div>
+          <p class="hint" id="gen-progress-text">Reading your profile and their background...</p>
+        </div>
         </fieldset>
         <p class="message" id="generate-message" role="status"></p>
       </form>
@@ -166,7 +169,7 @@
       <div class="tracker-cta" id="tracker-cta" hidden>
         <p id="tracker-cta-text">Keep track of this person: save them to your coffee chat tracker.</p>
         <button type="button" class="secondary" id="add-to-tracker">Add to coffee chat tracker</button>
-        <a class="text-link" id="open-in-tracker" href="/chats" hidden>Open in your tracker</a>
+        <a class="button primary" id="open-in-tracker" href="/chats" hidden>Edit details in your tracker →</a>
       </div>
     </section>
     </div>
