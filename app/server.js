@@ -528,7 +528,7 @@ Keep the whole email, subject included, under ${MAX_EMAIL_WORDS} words. Warm and
 
 OUTPUT
 - subject: a short, specific subject line (no "Subject:" prefix).
-- email: the body as segments. Set "added" to true for any phrase that is NOT a fact from the inputs (pleasantries, framing, transitions), and false for everything that is.
+- email: the body as segments that join directly into the finished email, so each segment's text carries its own spaces and line breaks: the greeting, then a blank line ("\\n\\n"), paragraphs separated by "\\n\\n", and the sign-off on its own lines (for example "Thanks again,\\nElena"). Set "added" to true for any phrase that is NOT a fact from the inputs (pleasantries, framing, transitions), and false for everything that is.
 - follow_up_topic: 3 to 10 words naming the specific thing that resonated, so the student remembers what to follow up on in about 3 months (for example "her advice to lead with the pricing dashboard").
 - follow_up_idea: one sentence the student could use as a reconnect idea in about 3 months, tied to follow_up_topic, using only facts from the inputs.`;
 
@@ -569,6 +569,9 @@ function parseThankYou(content) {
     clean(output.email.map((s) => s.text).join('')) &&
     clean(output.follow_up_topic);
   if (!ok) throw new HttpError(502, 'The model returned incomplete output. Try again.');
+  // Safety net: if two segments meet with no space or line break, add a space so words don't run together.
+  output.email = output.email.map((seg, i, all) =>
+    i > 0 && /\S$/.test(all[i - 1].text) && /^\S/.test(seg.text) ? { ...seg, text: ` ${seg.text}` } : seg);
   return output;
 }
 
