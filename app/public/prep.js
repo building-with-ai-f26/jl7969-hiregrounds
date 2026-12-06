@@ -500,9 +500,6 @@ $('add-to-tracker').addEventListener('click', () => {
 function renderTrackerSummary() {
   let chats = [];
   try { chats = loadChats(); } catch { /* the page still works without the tracker */ }
-  $('prep-upcoming').textContent = chats.filter(isUpcoming).length;
-  $('prep-followups').textContent = chats.filter(needsFollowUp).length;
-  $('prep-met').textContent = chats.filter(hasMet).length;
 
   const upcoming = chats.filter(isUpcoming).sort((a, b) => a.nextChatDate.localeCompare(b.nextChatDate));
   const followUps = chats.filter((c) => !isUpcoming(c) && needsFollowUp(c));

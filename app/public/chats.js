@@ -9,7 +9,6 @@ function render() {
   $('stat-upcoming').textContent = chats.filter(isUpcoming).length;
   $('stat-followups').textContent = chats.filter(needsFollowUp).length;
   $('stat-completed').textContent = chats.filter(hasMet).length;
-  $('stat-total').textContent = chats.length;
 
   const query = $('search').value.trim().toLowerCase();
   const status = $('status-filter').value;
