@@ -84,7 +84,7 @@ function chatCard(chat) {
   const due = followUpDue(chat);
   if (due) {
     const late = due < todayKey() && chat.status !== 'Completed' ? ' (overdue)' : '';
-    facts.push([chat.followUpDate ? 'Follow up by' : 'Recommended follow-up', dayLabel(due) + late]);
+    facts.push(['Follow up by', dayLabel(due) + late]);
   }
   if (chat.howConnected) facts.push(['Connected via', chat.howConnected]);
   facts.push(['Thank-you', chat.thankYouSent ? (chat.thankYouSentDate ? `Sent ${dayLabel(chat.thankYouSentDate)}` : 'Sent') : 'Not yet']);
@@ -179,21 +179,25 @@ function chatCard(chat) {
 
 // ---------- Editor ----------
 
-// Reached out date -> recommended follow-up date. It fills "Follow up by" unless the person typed their own date.
+// Last contact (the later of "Reached out" and "Last chat") -> follow-up date 3 months later.
+// It fills "Follow up by" unless the person typed their own date.
 let lastRecommended = '';
+const lastContactInEditor = () => [$('chat-reached-out').value, $('chat-last-chat').value].filter(Boolean).sort().pop() || '';
 function updateFollowUpHint() {
-  const rec = recommendedFollowUp($('chat-reached-out').value);
+  const rec = recommendedFollowUp(lastContactInEditor());
   $('follow-up-hint').textContent = rec
-    ? `Recommended: ${dayLabel(rec)}, ${FOLLOW_UP_BUSINESS_DAYS} business days after you reached out (skips weekends and US holidays).`
-    : 'Add the date you reached out to get a recommended follow-up date.';
+    ? `Default: ${dayLabel(rec)}, ${FOLLOW_UP_MONTHS} months after last contact.`
+    : `Defaults to ${FOLLOW_UP_MONTHS} months after your last contact date.`;
 }
-$('chat-reached-out').addEventListener('input', () => {
-  const rec = recommendedFollowUp($('chat-reached-out').value);
+function onContactDateChange() {
+  const rec = recommendedFollowUp(lastContactInEditor());
   const followUp = $('chat-follow-up');
   if (!followUp.value || followUp.value === lastRecommended) followUp.value = rec;
   lastRecommended = rec;
   updateFollowUpHint();
-});
+}
+$('chat-reached-out').addEventListener('input', onContactDateChange);
+$('chat-last-chat').addEventListener('input', onContactDateChange);
 // Marking someone "Reached out" with no date fills in today.
 $('chat-status').addEventListener('change', () => {
   if ($('chat-status').value === 'Reached out' && !$('chat-reached-out').value) {
@@ -213,7 +217,7 @@ function openChatEditor(chat = null) {
     }
     form.elements.thankYouSent.checked = Boolean(chat.thankYouSent);
   }
-  lastRecommended = recommendedFollowUp(form.elements.reachedOutDate.value);
+  lastRecommended = recommendedFollowUp(lastContactInEditor());
   updateFollowUpHint();
   setMessage($('chat-editor-message'), '');
   form.hidden = false;

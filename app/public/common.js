@@ -226,9 +226,9 @@ const dayLabel = (key) => {
 
 // Upcoming: a scheduled chat. Follow-up: marked as needed, or the follow-up date (set or recommended) has arrived. Met: completed or has a last-chat date.
 // ---------- Recommended follow-up date ----------
-// After reaching out, follow up after FOLLOW_UP_BUSINESS_DAYS working days, skipping weekends and
-// US federal holidays (a holiday on a Saturday is observed Friday, on a Sunday the next Monday).
-const FOLLOW_UP_BUSINESS_DAYS = 5;
+// Follow up FOLLOW_UP_MONTHS months after the last contact, moved to the next workday if it lands on a weekend or
+// US federal holiday (a holiday on a Saturday is observed Friday, on a Sunday the next Monday).
+const FOLLOW_UP_MONTHS = 3;
 const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const nthWeekday = (year, month, weekday, n) => {
   const d = new Date(year, month, 1);
@@ -266,18 +266,18 @@ function usHolidays(year) {
   return holidayCache[year];
 }
 const isWorkday = (d) => d.getDay() !== 0 && d.getDay() !== 6 && !usHolidays(d.getFullYear()).has(dayKey(d));
-function recommendedFollowUp(reachedOutKey) {
-  if (!reachedOutKey) return '';
-  const [y, m, day] = reachedOutKey.split('-').map(Number);
-  const d = new Date(y, m - 1, day);
-  for (let added = 0; added < FOLLOW_UP_BUSINESS_DAYS;) {
-    d.setDate(d.getDate() + 1);
-    if (isWorkday(d)) added += 1;
-  }
+function recommendedFollowUp(lastContactKey) {
+  if (!lastContactKey) return '';
+  const [y, m, day] = lastContactKey.split('-').map(Number);
+  // Same day of the month, 3 months on; Nov 30 becomes Feb 28 rather than spilling into March.
+  const lastDayOfTarget = new Date(y, m - 1 + FOLLOW_UP_MONTHS + 1, 0).getDate();
+  const d = new Date(y, m - 1 + FOLLOW_UP_MONTHS, Math.min(day, lastDayOfTarget));
+  while (!isWorkday(d)) d.setDate(d.getDate() + 1);
   return dayKey(d);
 }
-// The follow-up date the person set, or the recommended one while they wait for a reply.
-const followUpDue = (c) => c.followUpDate || (c.status === 'Reached out' ? recommendedFollowUp(c.reachedOutDate) : '');
+const lastContact = (c) => [c.reachedOutDate, c.lastChatDate].filter(Boolean).sort().pop() || '';
+// The follow-up date the person set, or the default one while they wait for a reply.
+const followUpDue = (c) => c.followUpDate || (c.status === 'Reached out' ? recommendedFollowUp(lastContact(c)) : '');
 
 // ---------- Reconnect reminder after a thank-you ----------
 // About 12 weeks (2.5-3 months) after the thank-you, remind the student to follow up on the thing they thanked

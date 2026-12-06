@@ -792,3 +792,6 @@ button.edit-button:hover { background: var(--accent); border-color: var(--accent
 }
 .reconnect-box p { margin: 0 0 8px; font-size: 0.88rem; color: var(--ink-2); }
 @media (max-width: 640px) { .thank-you-dialog { padding: 18px 16px; } }
+
+/* A hint kept to one line (cut off with "..." if the screen is too narrow) */
+.hint.one-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.8rem; }

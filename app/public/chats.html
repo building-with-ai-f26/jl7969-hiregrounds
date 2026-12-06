@@ -64,11 +64,11 @@
         <div class="row">
           <label>Status <select name="status" id="chat-status"></select></label>
           <label>Reached out <input name="reachedOutDate" id="chat-reached-out" type="date"></label>
-          <label>Last chat <input name="lastChatDate" type="date"></label>
+          <label>Last chat <input name="lastChatDate" id="chat-last-chat" type="date"></label>
         </div>
         <div class="row row-2">
           <label>Follow up by <input name="followUpDate" id="chat-follow-up" type="date">
-            <span class="hint" id="follow-up-hint">Add the date you reached out to get a recommended follow-up date.</span>
+            <span class="hint one-line" id="follow-up-hint">Defaults to 3 months after your last contact date.</span>
           </label>
           <label>How you're connected <input name="howConnected" maxlength="300" placeholder="e.g. alumni directory, intro from a classmate"></label>
         </div>
