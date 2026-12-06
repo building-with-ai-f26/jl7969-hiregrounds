@@ -166,6 +166,13 @@ function buildChat(input, existing = {}) {
     howConnected: text(input.howConnected, 300),
     notes: text(input.notes, 5000),
     thankYouSent: input.thankYouSent === true || input.thankYouSent === 'true' || input.thankYouSent === 'on',
+    // Set by the thank-you email flow, not the editor form, so keep what's saved.
+    thankYouSentDate: existing.thankYouSentDate || '',
+    thankYouAnswers: existing.thankYouAnswers || null,
+    reconnectDate: existing.reconnectDate || '',
+    reconnectTopic: existing.reconnectTopic || '',
+    reconnectIdea: existing.reconnectIdea || '',
+    reconnectedDate: existing.reconnectedDate || '',
     updatedAt: new Date().toISOString(),
   };
 }
@@ -271,6 +278,47 @@ function recommendedFollowUp(reachedOutKey) {
 }
 // The follow-up date the person set, or the recommended one while they wait for a reply.
 const followUpDue = (c) => c.followUpDate || (c.status === 'Reached out' ? recommendedFollowUp(c.reachedOutDate) : '');
+
+// ---------- Reconnect reminder after a thank-you ----------
+// About 12 weeks (2.5-3 months) after the thank-you, remind the student to follow up on the thing they thanked
+// the person for. The date moves to the next workday if it lands on a weekend or holiday.
+const RECONNECT_DAYS = 84;
+function reconnectDateFrom(fromKey) {
+  const [y, m, day] = fromKey.split('-').map(Number);
+  const d = new Date(y, m - 1, day + RECONNECT_DAYS);
+  while (!isWorkday(d)) d.setDate(d.getDate() + 1);
+  return dayKey(d);
+}
+const needsReconnect = (c) => Boolean(c.reconnectDate) && c.reconnectDate <= todayKey();
+
+// Downloads a calendar file (.ics) so the reminder also shows up in the student's own calendar app.
+function downloadReminder(chat) {
+  const esc = (text) => String(text || '').replace(/\\/g, '\\\\').replace(/[,;]/g, (c) => `\\${c}`).replace(/\r?\n/g, '\\n');
+  const day = chat.reconnectDate.replace(/-/g, '');
+  const who = [chat.name, chat.company].filter(Boolean).join(', ');
+  const details = [
+    chat.reconnectTopic ? `Follow up on: ${chat.reconnectTopic}` : '',
+    chat.reconnectIdea ? `Idea: ${chat.reconnectIdea}` : '',
+    'From your Hire Grounds chat tracker.',
+  ].filter(Boolean).join('\n');
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hire Grounds//Reconnect reminder//EN', 'BEGIN:VEVENT',
+    `UID:${chat.id}-${day}@hiregrounds`,
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z')}`,
+    `DTSTART:${day}T090000`, `DTEND:${day}T093000`,
+    `SUMMARY:${esc(`Reconnect with ${who}`)}`,
+    `DESCRIPTION:${esc(details)}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(`Reconnect with ${who}`)}`, 'TRIGGER:PT0M', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR',
+  ].join('\r\n');
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  link.download = `reconnect-${(chat.name || 'contact').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
 
 // Upcoming: a chat is scheduled (or an older entry has a future chat date).
 const isUpcoming = (c) => c.status === 'Scheduled' || (c.status !== 'Completed' && Boolean(c.nextChatDate) && c.nextChatDate >= todayKey());

@@ -87,6 +87,58 @@
     </section>
 
     <div id="chat-groups"></div>
+    <dialog id="thank-you" class="thank-you-dialog" aria-labelledby="thank-you-title">
+      <form id="thank-you-form" method="dialog" novalidate>
+        <div class="dialog-head">
+          <h2 id="thank-you-title" class="panel-title">Thank-You Email</h2>
+          <button type="button" class="link-button" id="thank-you-close" aria-label="Close">Close</button>
+        </div>
+        <p class="hint">A few quick questions about the chat, then Hire Grounds drafts a short thank-you using only what you write here and your tracker notes.</p>
+        <label>What resonated most?
+          <span class="hint">One specific thing they said or shared that stuck with you.</span>
+          <textarea name="resonated" id="ty-resonated" rows="3" maxlength="600" required placeholder="e.g. Her story about pitching her agency work as consumer insight"></textarea>
+        </label>
+        <fieldset class="ty-gave">
+          <legend>What else did they give you? <span class="hint">Pick any that apply.</span></legend>
+          <label class="checkbox"><input type="checkbox" name="gave" value="Advice"> Advice</label>
+          <label class="checkbox"><input type="checkbox" name="gave" value="An introduction or connection"> An introduction or connection</label>
+          <label class="checkbox"><input type="checkbox" name="gave" value="A referral"> A referral</label>
+          <label class="checkbox"><input type="checkbox" name="gave" value="Resources or reading"> Resources or reading</label>
+        </fieldset>
+        <label>Details
+          <span class="hint">The advice itself, who they're introducing you to, or what they shared.</span>
+          <textarea name="gaveDetails" rows="2" maxlength="600"></textarea>
+        </label>
+        <label>Next step you agreed on <span class="optional-tag">Optional</span>
+          <input name="nextStep" maxlength="300" placeholder="e.g. Send her my resume by Friday">
+        </label>
+        <div class="actions">
+          <button type="submit" id="ty-generate">Draft thank-you email</button>
+        </div>
+        <div class="gen-progress" id="ty-progress" hidden>
+          <div class="gen-progress-bar" role="progressbar" aria-label="Drafting your thank-you email" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="ty-progress-fill"></span></div>
+          <p class="hint">Drafting your thank-you email...</p>
+        </div>
+        <p class="message" id="ty-message" role="status"></p>
+        <div id="ty-result" hidden>
+          <article class="card">
+            <div class="card-head">
+              <h3>Your Thank-You Email</h3>
+              <button type="button" class="copy" id="ty-copy">Copy</button>
+            </div>
+            <p class="card-legend"><span class="legend-swatch" aria-hidden="true"></span>Highlighted text was added for tone or flow. It isn't a fact from your answers or notes.</p>
+            <p class="card-body ph-no-capture" id="ty-email"></p>
+            <p class="card-note" id="ty-words"></p>
+          </article>
+          <div class="reconnect-box">
+            <p><strong>Reconnect reminder:</strong> <span id="ty-reconnect-text" class="ph-no-capture"></span></p>
+            <div class="actions">
+              <button type="button" id="ty-mark-sent">Mark sent and set reminder</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </dialog>
   </main>
 
   <footer class="site-footer">

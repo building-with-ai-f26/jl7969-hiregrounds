@@ -17,19 +17,22 @@ function render() {
     (!query || [c.name, c.company, c.role, c.notes, c.howConnected, c.email].join(' ').toLowerCase().includes(query)));
 
   // Each person appears once, in the first group that fits.
-  const upcoming = visible.filter(isUpcoming).sort((a, b) => (a.nextChatDate || '9999').localeCompare(b.nextChatDate || '9999'));
-  const followUps = visible.filter((c) => !isUpcoming(c) && needsFollowUp(c))
+  const reconnects = visible.filter(needsReconnect).sort((a, b) => a.reconnectDate.localeCompare(b.reconnectDate));
+  const others = visible.filter((c) => !needsReconnect(c));
+  const upcoming = others.filter(isUpcoming).sort((a, b) => (a.nextChatDate || '9999').localeCompare(b.nextChatDate || '9999'));
+  const followUps = others.filter((c) => !isUpcoming(c) && needsFollowUp(c))
     .sort((a, b) => (followUpDue(a) || '9999').localeCompare(followUpDue(b) || '9999'));
-  const rest = visible.filter((c) => !isUpcoming(c) && !needsFollowUp(c))
+  const rest = others.filter((c) => !isUpcoming(c) && !needsFollowUp(c))
     .sort((a, b) => (b.lastChatDate || b.updatedAt).localeCompare(a.lastChatDate || a.updatedAt));
 
   const groups = [
+    ...(reconnects.length ? [['Time to Reconnect', reconnects, '']] : []),
     ['Upcoming Chats', upcoming, 'No upcoming chats scheduled.'],
     ['Needs Follow-Up', followUps, 'No follow-ups due.'],
     ['Everyone Else', rest, chats.length ? 'Nobody else here.' : 'No one yet. Click "Add a person" to start your tracker.'],
   ];
   $('chat-groups').replaceChildren(...groups
-    .filter(([, list], i) => list.length || i === 2 || !(query || status))
+    .filter(([title, list]) => list.length || title === 'Everyone Else' || !(query || status))
     .map(([title, list, empty]) => group(title, list, empty)));
 }
 
@@ -84,7 +87,11 @@ function chatCard(chat) {
     facts.push([chat.followUpDate ? 'Follow up by' : 'Recommended follow-up', dayLabel(due) + late]);
   }
   if (chat.howConnected) facts.push(['Connected via', chat.howConnected]);
-  facts.push(['Thank-you', chat.thankYouSent ? 'Sent' : 'Not yet']);
+  facts.push(['Thank-you', chat.thankYouSent ? (chat.thankYouSentDate ? `Sent ${dayLabel(chat.thankYouSentDate)}` : 'Sent') : 'Not yet']);
+  if (chat.reconnectDate) {
+    const when = dayLabel(chat.reconnectDate) + (needsReconnect(chat) ? ' (due)' : '');
+    facts.push(['Reconnect', chat.reconnectTopic ? `${when}, about ${chat.reconnectTopic}` : when]);
+  }
   const dl = document.createElement('dl');
   dl.className = 'chat-facts';
   for (const [label, value] of facts) {
@@ -140,6 +147,31 @@ function chatCard(chat) {
   del.className = 'secondary small danger';
   del.textContent = 'Delete';
   del.addEventListener('click', () => deleteChat(chat));
+  if (hasMet(chat) || chat.thankYouSent) {
+    const ty = document.createElement('button');
+    ty.type = 'button';
+    ty.className = chat.thankYouSent ? 'secondary small' : 'small';
+    ty.textContent = chat.thankYouSent ? 'Rewrite thank-you' : 'Write thank-you email';
+    ty.addEventListener('click', () => openThankYou(chat));
+    actions.append(ty);
+  }
+  if (chat.reconnectDate) {
+    if (needsReconnect(chat)) {
+      const done = document.createElement('button');
+      done.type = 'button';
+      done.className = 'small';
+      done.textContent = 'Done reconnecting';
+      done.addEventListener('click', () => markReconnected(chat));
+      actions.append(done);
+    } else {
+      const cal = document.createElement('button');
+      cal.type = 'button';
+      cal.className = 'secondary small';
+      cal.textContent = 'Add reminder to calendar';
+      cal.addEventListener('click', () => { downloadReminder(chat); track('reconnect reminder downloaded', {}); });
+      actions.append(cal);
+    }
+  }
   actions.append(edit, del);
   card.append(actions);
   return card;
@@ -227,6 +259,157 @@ $('chat-editor').addEventListener('submit', async (event) => {
     setMessage($('chat-editor-message'), err.message, true);
   }
 });
+
+// ---------- Thank-you email ----------
+
+let thankYouChat = null;
+let thankYouDraft = null;
+
+function openThankYou(chat) {
+  thankYouChat = chat;
+  thankYouDraft = null;
+  const form = $('thank-you-form');
+  form.reset();
+  const saved = chat.thankYouAnswers || {};
+  form.elements.resonated.value = saved.resonated || '';
+  form.elements.gaveDetails.value = saved.gaveDetails || '';
+  form.elements.nextStep.value = saved.nextStep || '';
+  for (const box of form.querySelectorAll('input[name="gave"]')) box.checked = (saved.gave || []).includes(box.value);
+  $('thank-you-title').textContent = `Thank-You Email for ${chat.name}`;
+  $('ty-result').hidden = true;
+  setMessage($('ty-message'), '');
+  $('thank-you').showModal();
+  $('ty-resonated').focus();
+  track('thank-you opened', {});
+}
+
+$('thank-you-close').addEventListener('click', () => $('thank-you').close());
+
+$('thank-you-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const form = event.target;
+  const answers = {
+    resonated: form.elements.resonated.value.trim(),
+    gave: [...form.querySelectorAll('input[name="gave"]:checked')].map((b) => b.value),
+    gaveDetails: form.elements.gaveDetails.value.trim(),
+    nextStep: form.elements.nextStep.value.trim(),
+  };
+  if (!answers.resonated) {
+    setMessage($('ty-message'), 'Add one specific thing that resonated, so the email can mention it.', true);
+    $('ty-resonated').focus();
+    return;
+  }
+  const profile = loadProfile();
+  const resume = profile.resumes.find((r) => r.id === profile.activeResumeId) || profile.resumes[0];
+  if (!resume) {
+    setMessage($('ty-message'), 'Add a resume on Your Profile first, so the email can be signed with your name.', true);
+    return;
+  }
+  const button = $('ty-generate');
+  button.disabled = true;
+  button.classList.add('is-loading');
+  setMessage($('ty-message'), '');
+  $('ty-progress').hidden = false;
+  const startedAt = Date.now();
+  const timer = setInterval(() => {
+    $('ty-progress-fill').style.width = `${Math.round(92 * (1 - Math.exp(-(Date.now() - startedAt) / 8000)))}%`;
+  }, 200);
+  try {
+    const chat = thankYouChat;
+    const result = await api('/api/thank-you', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ...answers,
+        name: chat.name, role: chat.role, company: chat.company, notes: chat.notes,
+        resumeText: resume.text, targetRoles: profile.targetRoles, careerGoal: profile.careerGoal,
+      }),
+    });
+    thankYouDraft = { ...result, answers };
+    const body = $('ty-email');
+    body.replaceChildren(document.createTextNode(`Subject: ${result.subject}\n\n`));
+    for (const segment of result.email) {
+      if (segment.added) {
+        const mark = document.createElement('mark');
+        mark.className = 'tone-added';
+        mark.textContent = segment.text;
+        body.append(mark);
+      } else {
+        body.append(document.createTextNode(segment.text));
+      }
+    }
+    $('ty-words').textContent = result.email_over_limit
+      ? `${result.email_words} words, which is over the 120-word limit. Trim before sending.`
+      : `${result.email_words} words`;
+    $('ty-words').className = result.email_over_limit ? 'card-note error' : 'card-note';
+    const reconnectOn = reconnectDateFrom(todayKey());
+    $('ty-reconnect-text').textContent = `${dayLabel(reconnectOn)}, about ${result.follow_up_topic}. ${result.follow_up_idea}`;
+    $('ty-result').hidden = false;
+    $('ty-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    track('thank-you drafted', { duration_ms: Date.now() - startedAt, gave_count: answers.gave.length, has_next_step: Boolean(answers.nextStep) });
+  } catch (err) {
+    setMessage($('ty-message'), err.message, true);
+  } finally {
+    clearInterval(timer);
+    $('ty-progress').hidden = true;
+    button.disabled = false;
+    button.classList.remove('is-loading');
+  }
+});
+
+$('ty-copy').addEventListener('click', async () => {
+  const copy = $('ty-copy');
+  try {
+    await navigator.clipboard.writeText($('ty-email').textContent);
+    copy.textContent = 'Copied';
+    track('output copied', { section: 'Thank-you email' });
+  } catch {
+    copy.textContent = 'Copy failed';
+  }
+  setTimeout(() => { copy.textContent = 'Copy'; }, 1500);
+});
+
+// Saves the answers, marks the thank-you sent, and schedules the reconnect reminder about 12 weeks out.
+$('ty-mark-sent').addEventListener('click', () => {
+  if (!thankYouChat || !thankYouDraft) return;
+  try {
+    const current = loadChats();
+    const index = current.findIndex((c) => c.id === thankYouChat.id);
+    if (index < 0) throw new Error('That person is no longer in your tracker. Refresh the page.');
+    const today = todayKey();
+    current[index] = {
+      ...current[index],
+      thankYouSent: true,
+      thankYouSentDate: today,
+      thankYouAnswers: thankYouDraft.answers,
+      reconnectDate: reconnectDateFrom(today),
+      reconnectTopic: String(thankYouDraft.follow_up_topic || '').slice(0, 200),
+      reconnectIdea: String(thankYouDraft.follow_up_idea || '').slice(0, 400),
+      reconnectedDate: '',
+      lastChatDate: current[index].lastChatDate || today,
+      status: current[index].status === 'Follow-up needed' ? current[index].status : 'Completed',
+      updatedAt: new Date().toISOString(),
+    };
+    chats = saveChats(current);
+    $('thank-you').close();
+    render();
+    setMessage($('chats-message'), `Marked the thank-you to ${current[index].name} as sent. You'll see a reminder here on ${dayLabel(current[index].reconnectDate)}; use "Add reminder to calendar" to get one in your calendar too.`);
+    track('thank-you marked sent', {});
+  } catch (err) {
+    setMessage($('ty-message'), err.message, true);
+  }
+});
+
+function markReconnected(chat) {
+  const current = loadChats();
+  const index = current.findIndex((c) => c.id === chat.id);
+  if (index < 0) return;
+  current[index] = { ...current[index], reconnectDate: '', reconnectedDate: todayKey(), updatedAt: new Date().toISOString() };
+  chats = saveChats(current);
+  render();
+  setMessage($('chats-message'), `Nice, you reconnected with ${chat.name}.`);
+  track('reconnect done', {});
+}
 
 function deleteChat(chat) {
   if (!window.confirm(`Delete ${chat.name} from your tracker? This can't be undone.`)) return;

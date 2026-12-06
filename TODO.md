@@ -24,7 +24,9 @@ Last updated: Nov 26, 2026.
   - [ ] Keep each user's resumes, stories, and LinkedIn data separate on the server
   - [ ] Move each user's browser-saved profile and tracker into their account
   - [ ] Update the privacy notes, AGENTS.md, and PRD once data lives on a server
-- [ ] **Thank-you email (requested by the Build 4 outside reviewer):** after a chat, draft a thank-you email from the prep plus the student's notes on what was discussed. Same fact rules: only what's true and what was actually said; under 120 words. Reachable from the tracker (status Completed) and from the prep results.
+- [x] **Thank-you email (Dec 6; requested by the Build 4 outside reviewer):** "Write thank-you email" on each tracker card for people you've met. It asks what resonated, what they gave (advice, intro, referral, resources), and the next step, then drafts a fact-only email under 120 words. "Mark sent and set reminder" schedules a reconnect about 12 weeks later (next workday), shown under "Time to Reconnect" and in Up Next, with an .ics calendar download.
+- [ ] **Follow-up email** (status Reached out, recommended follow-up date reached): a short, polite nudge that refers to the original outreach. No guilt, no new claims.
+- [ ] Add thank-you cases to the eval (normal, sparse answers, injected notes) and score them.
 - [ ] **Job application helper (resume and cover letter):** paste a job description and get tailored resume bullets and a cover letter. Rules: never invent anything that wasn't provided, and align with the job description's verbs and company values. Show where each bullet came from, list the job's requirements the resume doesn't cover, and highlight anything added for tone.
 
 ## Ideas and follow-ups

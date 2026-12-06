@@ -506,7 +506,12 @@ function renderTrackerSummary() {
 
   const upcoming = chats.filter(isUpcoming).sort((a, b) => a.nextChatDate.localeCompare(b.nextChatDate));
   const followUps = chats.filter((c) => !isUpcoming(c) && needsFollowUp(c));
-  const next = [...upcoming.map((c) => [c, `Chat ${dayLabel(c.nextChatDate)}`]), ...followUps.map((c) => [c, 'Follow-up due'])].slice(0, 4);
+  const reconnects = chats.filter(needsReconnect);
+  const next = [
+    ...reconnects.map((c) => [c, 'Time to reconnect']),
+    ...upcoming.filter((c) => !needsReconnect(c)).map((c) => [c, c.nextChatDate ? `Chat ${dayLabel(c.nextChatDate)}` : 'Scheduled']),
+    ...followUps.filter((c) => !needsReconnect(c)).map((c) => [c, 'Follow-up due']),
+  ].slice(0, 4);
   $('up-next').hidden = !next.length;
   $('up-next-list').replaceChildren(...next.map(([c, when]) => {
     const li = document.createElement('li');
