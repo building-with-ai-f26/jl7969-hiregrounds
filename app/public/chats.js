@@ -66,6 +66,25 @@ function chatCard(chat) {
   const name = document.createElement('div');
   name.className = 'chat-name';
   name.textContent = chat.name;
+  const links = [];
+  if (chat.email) {
+    const mail = document.createElement('a');
+    mail.className = 'contact-link';
+    mail.href = `mailto:${chat.email}`;
+    mail.textContent = 'Email';
+    links.push(mail);
+  }
+  const href = chat.linkedinUrl ? linkedinHref(chat.linkedinUrl) : '';
+  if (href) {
+    const li = document.createElement('a');
+    li.className = 'contact-link';
+    li.href = href;
+    li.target = '_blank';
+    li.rel = 'noopener noreferrer';
+    li.textContent = 'LinkedIn';
+    links.push(li);
+  }
+  if (links.length) name.append(...links);
   const job = document.createElement('div');
   job.className = 'chat-job';
   job.textContent = [chat.role, chat.company].filter(Boolean).join(' · ') || 'Role and company not added';
@@ -113,29 +132,17 @@ function chatCard(chat) {
 
   const actions = document.createElement('div');
   actions.className = 'chat-actions';
+  const main = document.createElement('div');
+  main.className = 'chat-actions-main';
+  const manage = document.createElement('div');
+  manage.className = 'chat-actions-manage';
+  // After the chat, the thank-you is the main action until it's sent; before it, prepping is.
+  const thankYouFirst = hasMet(chat) && !chat.thankYouSent;
   const prep = document.createElement('a');
-  prep.className = 'button primary small-link';
+  prep.className = `button ${thankYouFirst ? 'secondary' : 'primary'} small-link`;
   prep.href = `/?chat=${encodeURIComponent(chat.id)}`;
   prep.textContent = 'Prep for this chat';
   prep.addEventListener('click', () => track('prep from tracker', {}));
-  actions.append(prep);
-  if (chat.email) {
-    const mail = document.createElement('a');
-    mail.className = 'button secondary small-link';
-    mail.href = `mailto:${chat.email}`;
-    mail.textContent = 'Email';
-    actions.append(mail);
-  }
-  const href = chat.linkedinUrl ? linkedinHref(chat.linkedinUrl) : '';
-  if (href) {
-    const li = document.createElement('a');
-    li.className = 'button secondary small-link';
-    li.href = href;
-    li.target = '_blank';
-    li.rel = 'noopener noreferrer';
-    li.textContent = 'LinkedIn';
-    actions.append(li);
-  }
   const edit = document.createElement('button');
   edit.type = 'button';
   edit.className = 'small edit-button';
@@ -146,14 +153,16 @@ function chatCard(chat) {
   del.className = 'secondary small danger';
   del.textContent = 'Delete';
   del.addEventListener('click', () => deleteChat(chat));
+  let ty = null;
   if (hasMet(chat) || chat.thankYouSent) {
-    const ty = document.createElement('button');
+    ty = document.createElement('button');
     ty.type = 'button';
     ty.className = chat.thankYouSent ? 'secondary small' : 'small';
-    ty.textContent = chat.thankYouSent ? 'Rewrite thank-you' : 'Write thank-you email';
+    ty.textContent = chat.thankYouSent ? 'Rewrite thank-you' : 'Generate thank-you email';
     ty.addEventListener('click', () => openThankYou(chat));
-    actions.append(ty);
   }
+  if (thankYouFirst) main.append(ty, prep);
+  else main.append(prep, ...(ty ? [ty] : []));
   if (chat.reconnectDate) {
     if (needsReconnect(chat)) {
       const done = document.createElement('button');
@@ -161,17 +170,18 @@ function chatCard(chat) {
       done.className = 'small';
       done.textContent = 'Done reconnecting';
       done.addEventListener('click', () => markReconnected(chat));
-      actions.append(done);
+      main.append(done);
     } else {
       const cal = document.createElement('button');
       cal.type = 'button';
       cal.className = 'secondary small';
       cal.textContent = 'Add reminder to calendar';
       cal.addEventListener('click', () => { downloadReminder(chat); track('reconnect reminder downloaded', {}); });
-      actions.append(cal);
+      main.append(cal);
     }
   }
-  actions.append(edit, del);
+  manage.append(edit, del);
+  actions.append(main, manage);
   card.append(actions);
   return card;
 }
@@ -234,8 +244,17 @@ function closeChatEditor() {
 $('add-chat').addEventListener('click', () => openChatEditor());
 $('chat-cancel').addEventListener('click', closeChatEditor);
 
+// "Save and generate thank-you email": saves the form, then opens the thank-you questions for this person.
+let thankYouAfterSave = false;
+$('chat-save-thank-you').addEventListener('click', () => {
+  thankYouAfterSave = true;
+  $('chat-editor').requestSubmit();
+});
+
 $('chat-editor').addEventListener('submit', async (event) => {
   event.preventDefault();
+  const openThankYouAfter = thankYouAfterSave;
+  thankYouAfterSave = false;
   const form = event.target;
   const body = Object.fromEntries(new FormData(form));
   body.thankYouSent = form.elements.thankYouSent.checked;
@@ -258,6 +277,7 @@ $('chat-editor').addEventListener('submit', async (event) => {
     closeChatEditor();
     render();
     setMessage($('chats-message'), wasEditing ? 'Saved.' : `Added ${saved.name}.`);
+    if (openThankYouAfter) openThankYou(saved);
   } catch (err) {
     setMessage($('chat-editor-message'), err.message, true);
   }
