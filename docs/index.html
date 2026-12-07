@@ -176,10 +176,12 @@
     <section id="live-demo">
       <h2>Product Showcase (Prototype / Live App / 2-Min Video)</h2>
       <p>
-        <strong>Current Status:</strong> Build 4: Live on Render, output quality tested and improved, new UI (<a href="#eval">scorecard below</a>)<br />
+        <strong>Current Status:</strong> Build 5: shipped and live on Render, with thank-you emails, follow-up reminders, and a tested 26-second rollback (<a href="#eval">scorecard below</a>)<br />
         <strong>Live app:</strong> <a href="https://jl7969-hiregrounds.onrender.com" onclick="window.posthog && posthog.capture('clicked_open_live_app')">jl7969-hiregrounds.onrender.com</a> (works on phones; on the free plan, the first visit after a quiet period can take up to a minute to wake up)<br />
-        <strong>Demo:</strong> Set up my profile once on its own page, then on the prep page choose my resume for this chat, add the contact and their LinkedIn PDF, pick a tone, and generate prep with a real Claude call. Save people in the Chat tracker. The screenshots below are from local runs with fictional sample data.
+        <strong>Demo:</strong> Set up my profile once on its own page, then on the prep page choose my resume for this chat, add the contact and their LinkedIn PDF, pick a tone, and generate prep with a real Claude call. Save people in the Chat tracker, where follow-up dates fill in automatically, and draft a thank-you email after each chat. The screenshots below are from earlier local runs with fictional sample data.
       </p>
+      <h3>2-Minute Video</h3>
+      <p id="video"><strong>Watch:</strong> [VIDEO LINK: the problem, a complete run of the live app, and the test and analytics evidence]</p>
       <figure style="margin: 16px 0;">
         <img src="assets/hire-grounds-prep-input.jpg" alt="Hire Grounds prep page with my resume for this chat selected, the contact's details, their LinkedIn URL with an Open button, and text from their LinkedIn PDF" width="820" height="1180" style="display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px;" />
         <figcaption class="meta">Step 1: on the prep page, choose which of my saved resumes to use for this chat, enter the contact, and add their LinkedIn URL and PDF (fictional sample data).</figcaption>
@@ -358,19 +360,30 @@
         <li><strong>Next (Build 5):</strong> a resume and cover letter helper with its own rules (never invent anything, match the job description's verbs and company values), sign-in so data follows the student across devices, and a UI refresh.</li>
       </ul>
 
+      <h3>PRD v5 (Final, Build 5): What Shipped and What's Next</h3>
+      <ul>
+        <li><strong>Core workflow, live:</strong> profile once → a 3-step prep form (Who, Context, Tone & Generate) → an overlap check, outreach email, 5 questions, and 1- and 2-minute intros in tabs → save the person to the Chat Tracker.</li>
+        <li><strong>After the chat (new, from the Build 4 outside reviewer's request):</strong> the tracker asks what resonated, what they gave (advice, an intro, a referral, resources), and the next step, then drafts a thank-you email under 120 words from only those answers and the tracker notes. Marking it sent schedules a reconnect reminder about 3 months later, about that exact point, with a calendar file so it reaches the student's own calendar.</li>
+        <li><strong>Follow-ups:</strong> entering a last-contact date fills in a follow-up date 3 months later, moved off weekends and US federal holidays. The tracker groups people into Time to Reconnect, Upcoming, Needs Follow-Up, and Everyone Else.</li>
+        <li><strong>Model:</strong> Claude Sonnet 5.5 at medium effort: 97/100 on the 10-case eval (Opus 5.5 scored 96) at about $0.035 and 21 seconds per run.</li>
+        <li><strong>Trust and safety:</strong> fact-only rules in every prompt, added phrases highlighted, prompt injections ignored and flagged (tested in the eval and in a live thank-you test). Keys only in Render's environment variables; per-visitor rate limits that can't be dodged by faking IP headers; a 60-call daily ceiling; a $3/month Claude spending cap.</li>
+        <li><strong>Still out of scope:</strong> auto-sending emails, auto-applying, and pooling classmates' contacts. Data stays in each visitor's browser until sign-in exists.</li>
+        <li><strong>Next:</strong> sign-in so the profile and tracker follow the student across devices (also needed for real push reminders), a follow-up email for people who haven't replied, and the resume and cover letter helper.</li>
+      </ul>
+
       <h3>4. Unit Economics & Analytics Snapshot (Updated Weekly)</h3>
       <div class="grid-2">
         <div class="stat-box">
           <div class="stat-label">Cumulative Build Spend</div>
-          <div class="stat-value">~$3.00 (Claude API: $0.22 through Nov 22, about $2.10 for the two Opus eval runs on Nov 26, and about $0.68 for the two Sonnet eval runs on Dec 1; Render free)</div>
+          <div class="stat-value">~$3.02 (Claude API: $0.22 through Nov 22, about $2.10 for the two Opus eval runs on Nov 26, about $0.68 for the two Sonnet eval runs on Dec 1, and about $0.02 for live thank-you tests on Dec 6; Render free)</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Est. Cost Per User Run</div>
           <div class="stat-value">~$0.035 (Claude Sonnet 5.5, medium effort; was ~$0.12 on Opus 5.5)</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">User Evidence (Analytics from Build 2)</div>
-          <div class="stat-value">PostHog live in Build 2; first numbers next week</div>
+          <div class="stat-label">User Evidence</div>
+          <div class="stat-value">PostHog on the live app since Build 3; an outside MBA reviewer completed the workflow in Build 4</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Sponsor Call (Week 6)</div>
@@ -431,9 +444,14 @@
         <ul>
           <li><strong>Model switch (Dec 1):</strong> moved from Claude Opus 5.5 to Claude Sonnet 5.5 after re-running the 10-case eval: 97/100 with three new prompt rules (Opus: 96), at about $0.035 and 21 seconds per run instead of $0.12 and 48 seconds. Details in the <a href="#eval">eval section</a>.</li>
           <li><strong>Security check (Dec 1):</strong> added a repeatable test showing the rate limits can't be dodged by faking the visitor's IP header: 15 requests with 15 different fake IPs still got exactly 10 through. The test fails if the app is ever set to trust that header blindly.</li>
-          <li><strong>Launch Ops & Safety:</strong> [Verified no exposed keys, set spend cap, tested 2-minute rollback]</li>
-          <li><strong>2-Minute Video & Final Polish:</strong> [Link/embed above]</li>
-          <li><strong>Cost & time this week:</strong> $[0.00] · [0] hours</li>
+          <li><strong>What shipped (Dec 1-7):</strong> thank-you emails in the Chat Tracker with a 3-month reconnect reminder and calendar download; follow-up dates that default to 3 months after the last contact, skipping weekends and holidays; a loading bar while prep generates; the tracker's count cards moved off the prep page; and clearer hints and buttons (personal stories marked optional but encouraged, the resume picker moved to the end of step 1, a more visible Edit button).</li>
+          <li><strong>Launch ops and safety:</strong> the app is deployed on Render and linked above. I checked that no API key appears in the live site's code or in the Git history (the only match is the "replace-with-your-key" placeholder in the example settings). The Claude API spending cap is $3/month. Runtime logs (one cost line per generation, with no resume or contact text) and build logs are in the Render dashboard.</li>
+          <li><strong>Rollback test (Dec 6):</strong> rolled the live app back to the previous release from Render's Events page in 26 seconds (the deploy itself took 15.8 seconds), confirmed the old version was live, and returned to the latest release. Nothing went wrong.</li>
+          <li><strong>Someone else completes the workflow:</strong> Sheshu, an MBA student outside the class, completed the full workflow on the live app unassisted in Build 4, using his own bare-bones info; he found the navigation intuitive and the output "very spot on." He's re-testing the latest version this week, including the thank-you email; his results will be added here.</li>
+          <li><strong>Lessons:</strong> a cheaper model can match a pricier one once the eval shows exactly where it slips; three small prompt rules took Sonnet from 92 to 97. Live tests catch what local tests can't: the first real thank-you email came back with its sentences run together, which a stand-in model never showed. And reminders months later need a channel the app doesn't own yet, so a calendar file bridges the gap until sign-in.</li>
+          <li><strong>What broke / changed in PRD:</strong> the thank-you email's sentences ran together on its first live run (fixed with a prompt rule and a server-side spacing check). PRD v5 adds the after-chat workflow (thank-you, follow-up, reconnect) and the Sonnet model choice.</li>
+          <li><strong>2-minute video:</strong> <a href="#video">linked above</a>.</li>
+          <li><strong>Cost & time this week:</strong> ~$0.70 · 2.75 hours (two 10-case Sonnet eval runs on Dec 1 at about $0.68, plus two live thank-you tests on Dec 6 at about $0.01 each)</li>
         </ul>
       </div>
     </section>
