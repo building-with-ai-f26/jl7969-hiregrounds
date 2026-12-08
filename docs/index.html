@@ -383,7 +383,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-label">User Evidence</div>
-          <div class="stat-value">PostHog on the live app since Build 3; an outside MBA reviewer completed the workflow in Build 4</div>
+          <div class="stat-value">PostHog on the live app since Build 3; an outside MBA tester completed the workflow unassisted in Builds 4 and 5 (<a href="#posthog-evidence">replay</a>)</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Sponsor Call (Week 6)</div>
@@ -447,12 +447,16 @@
           <li><strong>What shipped (Dec 1-7):</strong> thank-you emails in the Chat Tracker with a 3-month reconnect reminder and calendar download; follow-up dates that default to 3 months after the last contact, skipping weekends and holidays; a loading bar while prep generates; the tracker's count cards moved off the prep page; and clearer hints and buttons (personal stories marked optional but encouraged, the resume picker moved to the end of step 1, a more visible Edit button).</li>
           <li><strong>Launch ops and safety:</strong> the app is deployed on Render and linked above. I checked that no API key appears in the live site's code or in the Git history (the only match is the "replace-with-your-key" placeholder in the example settings). The Claude API spending cap is $3/month. Runtime logs (one cost line per generation, with no resume or contact text) and build logs are in the Render dashboard.</li>
           <li><strong>Rollback test (Dec 6):</strong> rolled the live app back to the previous release from Render's Events page in 26 seconds (the deploy itself took 15.8 seconds), confirmed the old version was live, and returned to the latest release. Nothing went wrong.</li>
-          <li><strong>Someone else completes the workflow:</strong> Sheshu, an MBA student outside the class, completed the full workflow on the live app unassisted in Build 4, using his own bare-bones info; he found the navigation intuitive and the output "very spot on." On Dec 7 he re-tested the latest version and again finished on his own without getting stuck, including writing a thank-you email, which he found intuitive. His two suggestions: add a "generate thank-you email" option inside the tracker's edit form, and simplify the button placement. Both shipped the same day: the edit form now has "Save and generate thank-you email," and each tracker card shows Email and LinkedIn next to the name, the main action (prep, or the thank-you after a chat) first, and Edit and Delete at the bottom right.</li>
+          <li><strong>Someone else completes the workflow:</strong> Sheshu, an MBA student outside the class, completed the full workflow on the live app unassisted in Build 4, using his own bare-bones info; he found the navigation intuitive and the output "very spot on." On Dec 7 he re-tested the latest version and again finished on his own without getting stuck, including writing a thank-you email, which he found intuitive. His two suggestions: add a "generate thank-you email" option inside the tracker's edit form, and simplify the button placement. Both shipped the same day: the edit form now has "Save and generate thank-you email," and each tracker card shows Email and LinkedIn next to the name, the main action (prep, or the thank-you after a chat) first, and Edit and Delete at the bottom right. <a href="#posthog-evidence">PostHog session replay below</a>.</li>
           <li><strong>Lessons:</strong> a cheaper model can match a pricier one once the eval shows exactly where it slips; three small prompt rules took Sonnet from 92 to 97. Live tests catch what local tests can't: the first real thank-you email came back with its sentences run together, which a stand-in model never showed. And reminders months later need a channel the app doesn't own yet, so a calendar file bridges the gap until sign-in.</li>
           <li><strong>What broke / changed in PRD:</strong> the thank-you email's sentences ran together on its first live run (fixed with a prompt rule and a server-side spacing check). PRD v5 adds the after-chat workflow (thank-you, follow-up, reconnect) and the Sonnet model choice.</li>
           <li><strong>2-minute video:</strong> <a href="#video">linked above</a>.</li>
           <li><strong>Cost & time this week:</strong> ~$0.70 · 2.75 hours (two 10-case Sonnet eval runs on Dec 1 at about $0.68, plus two live thank-you tests on Dec 6 at about $0.01 each)</li>
         </ul>
+        <figure id="posthog-evidence" style="margin: 16px 0;">
+          <img src="assets/posthog-sheshu-session.png" alt="PostHog session replay list for the live Hire Grounds app, with an outside tester's 12-minute session on jl7969-hiregrounds.onrender.com selected; all page text is masked in the replay" width="1905" height="922" loading="lazy" style="display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px;" />
+          <figcaption class="meta">PostHog session replay of the outside tester's run on the live app (12 minutes 52 seconds). Every typed field and generated text is masked, so the replay shows the flow, not the content.</figcaption>
+        </figure>
       </div>
     </section>
 
