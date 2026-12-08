@@ -732,13 +732,18 @@ a.strip-stat:hover { border-color: var(--accent); }
 .mug-handle-inner { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; opacity: 0.55; }
 .mug-rim { stroke: var(--accent); stroke-width: 2; opacity: 0.35; stroke-linecap: round; }
 .mug-saucer { fill: var(--blue-soft); stroke: var(--navy); stroke-width: 4; }
-.mug-pot { fill: var(--navy); }
-.mug-stream { stroke: #6b4226; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 14 6; animation: pour 0.5s linear infinite; transition: opacity 0.3s ease; }
+.teapot-body, .teapot-spout, .teapot-lid { fill: var(--navy); }
+.teapot-handle { fill: none; stroke: var(--navy); stroke-width: 6; stroke-linecap: round; }
+.teapot-band { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.teapot-knob { fill: var(--accent); }
+.mug-stream { transition: opacity 0.3s ease; }
 .mug-stream.off { opacity: 0; }
-@keyframes pour { to { stroke-dashoffset: -20; } }
+.stream-body { stroke: #a9c8f5; stroke-width: 6; stroke-linecap: round; opacity: 0.95; }
+.stream-shine { stroke: #ffffff; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 10 14; opacity: 0.9; animation: pour 0.7s linear infinite; }
+@keyframes pour { to { stroke-dashoffset: -24; } }
 .mug-label { font: 700 26px Lora, Georgia, serif; text-anchor: middle; fill: #f4f0ff; stroke: var(--accent); stroke-width: 1.4px; paint-order: stroke; letter-spacing: 1px; }
-.mug-coffee { fill: #6b4226; }
-.mug-crema { fill: #c89b6d; }
+.mug-coffee { fill: url(#mug-fill); }
+.mug-crema { fill: #c4b0fa; }
 .mug-liquid { transition: transform 0.4s ease; }
 .mug-steam path { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; opacity: 0; transition: opacity 0.6s ease; }
 .mug-steam.on path { opacity: 0.75; animation: steam-rise 1.8s ease-in-out infinite; }
@@ -750,7 +755,7 @@ a.strip-stat:hover { border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .mug-liquid { transition: none; }
   .mug-steam.on path { animation: none; }
-  .mug-stream { animation: none; }
+  .stream-shine { animation: none; }
 }
 
 /* ---------- Generating: loading bar (thank-you dialog) ---------- */

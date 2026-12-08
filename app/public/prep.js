@@ -309,7 +309,7 @@ function setProgress(percent) {
   const value = Math.round(percent);
   $('mug-liquid').style.transform = `translateY(${-(MUG_DEPTH * value) / 100}px)`;
   // The pour reaches down to the coffee's surface and stops once the cup is full.
-  $('mug-stream').setAttribute('y2', String(MUG_BOTTOM - (MUG_DEPTH * value) / 100 + 2));
+  for (const line of document.querySelectorAll('.pour-line')) line.setAttribute('y2', String(MUG_BOTTOM - (MUG_DEPTH * value) / 100 + 2));
   $('mug-stream').classList.toggle('off', value >= 100);
   $('mug-loader').setAttribute('aria-valuenow', String(value));
   $('mug-percent').textContent = `${value}%`;
