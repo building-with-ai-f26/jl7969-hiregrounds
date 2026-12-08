@@ -290,10 +290,11 @@ function addCard({ title, tab, text, list, segments, legend, note, noteIsError }
   $('cards').append(card);
 }
 
-// ---------- Loading bar while generating ----------
+// ---------- Coffee mug that fills while generating ----------
 
-// Claude doesn't report progress, so the bar is an estimate: it eases toward 92% (most runs take
-// 10-35 seconds), names the step it's likely on, and jumps to 100% when the prep arrives.
+// Claude doesn't report progress, so the fill is an estimate: it eases toward 92% (most runs take
+// 10-35 seconds), names the step it's likely on, and tops off at 100% when the prep arrives.
+const MUG_DEPTH = 92; // inside height of the mug in the drawing, from the rim (y=40) to the bottom (y=132)
 const PROGRESS_STEPS = [
   [0, 'Reading your profile and their background...'],
   [25, 'Finding the real overlap between you...'],
@@ -305,24 +306,39 @@ let progressTimer = null;
 
 function setProgress(percent) {
   const value = Math.round(percent);
-  $('gen-progress-fill').style.width = `${value}%`;
-  document.querySelector('.gen-progress-bar').setAttribute('aria-valuenow', String(value));
+  $('mug-liquid').style.transform = `translateY(${-(MUG_DEPTH * value) / 100}px)`;
+  $('mug-loader').setAttribute('aria-valuenow', String(value));
+  $('mug-percent').textContent = `${value}%`;
+  $('mug-steam').classList.toggle('on', value >= 88);
   const step = PROGRESS_STEPS.filter(([at]) => value >= at).pop();
-  if (step) $('gen-progress-text').textContent = step[1];
+  if (step) $('mug-step').textContent = value >= 100 ? 'Your prep is ready.' : step[1];
 }
 
+let resultsWereShowing = false;
 function startProgress() {
   const startedAt = Date.now();
-  $('gen-progress').hidden = false;
+  resultsWereShowing = !$('results').hidden;
+  $('results').hidden = true;
+  $('output-placeholder').hidden = true;
+  $('brewing').hidden = false;
   setProgress(0);
+  // On narrow screens the panel sits below the form, so bring it into view.
+  if (window.innerWidth < 1100) $('brewing').scrollIntoView({ behavior: 'smooth', block: 'start' });
   clearInterval(progressTimer);
   progressTimer = setInterval(() => setProgress(92 * (1 - Math.exp(-(Date.now() - startedAt) / 12000))), 200);
 }
 
 function stopProgress() {
   clearInterval(progressTimer);
-  setProgress(100);
-  setTimeout(() => { $('gen-progress').hidden = true; }, 400);
+  const succeeded = !$('results').hidden;
+  // Keep the results hidden for a moment so the full mug shows, then swap it for the prep.
+  $('results').hidden = true;
+  setProgress(succeeded ? 100 : 0);
+  setTimeout(() => {
+    $('brewing').hidden = true;
+    if (succeeded || resultsWereShowing) $('results').hidden = false;
+    else $('output-placeholder').hidden = false;
+  }, succeeded ? 700 : 0);
 }
 
 $('contact-form').addEventListener('submit', async (event) => {

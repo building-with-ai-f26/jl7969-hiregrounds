@@ -37,14 +37,13 @@ function renderProfile(next) {
     ? `${count} resume${count === 1 ? '' : 's'}${profile.updatedAt ? ` · Updated ${shortDate(profile.updatedAt)}` : ''}`
     : 'Not set up yet';
 
-  // You can only move on to prep once there's at least one resume.
+  // Every page stays reachable; the prep page itself explains that generating needs a resume.
   const ready = count > 0;
-  $('continue').toggleAttribute('aria-disabled', !ready);
-  if (ready) $('continue').href = '/';
-  else $('continue').removeAttribute('href');
+  $('continue').removeAttribute('aria-disabled');
+  $('continue').href = '/';
   $('continue-hint').textContent = ready
     ? 'Your profile is saved in this browser. You can come back and edit it anytime.'
-    : 'Add at least one resume to continue.';
+    : "You can look around now, but you'll need a resume here before you can generate prep.";
 }
 
 function resumeCard(resume) {
@@ -255,25 +254,21 @@ $('my-linkedin-remove').addEventListener('click', () => {
 
 // ---------- Continue to prep ----------
 
-// Saves unsaved "About you" changes before leaving, so nothing typed is lost.
-$('continue').addEventListener('click', (event) => {
-  if (!profile.resumes.length) {
-    event.preventDefault();
-    return;
-  }
+// Leaving the page (Continue or any tab in the top bar) saves "About you" first, so nothing typed is lost
+// and there's no "Leave site?" prompt. If the LinkedIn URL is invalid, the rest still saves without it.
+function saveAboutBeforeLeaving() {
   if (!aboutDirty) return;
-  event.preventDefault();
   try {
     saveAbout();
-    location.href = '/';
-  } catch (err) {
-    setMessage($('profile-message'), err.message, true);
+  } catch {
+    $('my-linkedin-url').value = '';
+    try { saveAbout(); } catch { /* leave anyway */ }
   }
-});
-
-window.addEventListener('beforeunload', (event) => {
-  if (aboutDirty) event.preventDefault();
-});
+}
+for (const link of [$('continue'), ...document.querySelectorAll('.site-nav a, a.brand')]) {
+  link.addEventListener('click', saveAboutBeforeLeaving);
+}
+window.addEventListener('pagehide', saveAboutBeforeLeaving);
 
 // ---------- Start ----------
 

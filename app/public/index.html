@@ -127,10 +127,6 @@
           <button type="button" class="secondary step-back" data-go="2">Back</button>
           <button type="submit" id="generate">Generate prep</button>
         </div>
-        <div class="gen-progress" id="gen-progress" hidden>
-          <div class="gen-progress-bar" role="progressbar" aria-label="Generating your prep" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="gen-progress-fill"></span></div>
-          <p class="hint" id="gen-progress-text">Reading your profile and their background...</p>
-        </div>
         </fieldset>
         <p class="message" id="generate-message" role="status"></p>
       </form>
@@ -146,6 +142,34 @@
       <div class="up-next" id="up-next" hidden>
         <h3>Up Next From Your Tracker</h3>
         <ul id="up-next-list" class="ph-no-capture"></ul>
+      </div>
+    </section>
+
+    <section class="panel brewing" id="brewing" hidden>
+      <div class="panel-head">
+        <span class="step" aria-hidden="true">2</span>
+        <h2 class="panel-title">Your Prep</h2>
+      </div>
+      <div class="mug-loader" id="mug-loader" role="progressbar" aria-label="Brewing your prep" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <svg class="mug" viewBox="0 0 160 150" width="250" height="234" aria-hidden="true">
+          <defs><clipPath id="mug-inside"><path d="M34 40 H114 V110 A22 22 0 0 1 92 132 H56 A22 22 0 0 1 34 110 Z"/></clipPath></defs>
+          <g class="mug-steam" id="mug-steam">
+            <path d="M58 30 c-6 -6 6 -10 0 -18"/>
+            <path d="M74 30 c-6 -6 6 -10 0 -18"/>
+            <path d="M90 30 c-6 -6 6 -10 0 -18"/>
+          </g>
+          <path d="M34 40 H114 V110 A22 22 0 0 1 92 132 H56 A22 22 0 0 1 34 110 Z" class="mug-glass"/>
+          <g clip-path="url(#mug-inside)">
+            <g class="mug-liquid" id="mug-liquid">
+              <rect x="28" y="132" width="92" height="5" class="mug-crema"/>
+              <rect x="28" y="136" width="92" height="100" class="mug-coffee"/>
+            </g>
+          </g>
+          <path d="M34 40 H114 V110 A22 22 0 0 1 92 132 H56 A22 22 0 0 1 34 110 Z" class="mug-outline"/>
+          <path d="M114 58 H124 A16 16 0 0 1 124 90 H114" class="mug-outline"/>
+        </svg>
+        <p class="mug-percent" id="mug-percent">0%</p>
+        <p class="mug-step" id="mug-step" aria-live="polite">Reading your profile and their background...</p>
       </div>
     </section>
 

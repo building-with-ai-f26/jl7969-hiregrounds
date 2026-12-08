@@ -723,7 +723,27 @@ a.strip-stat:hover { border-color: var(--accent); }
   .info-tip-text { left: 0; right: 0; width: auto; transform: none; }
 }
 
-/* ---------- Generating: loading bar ---------- */
+/* ---------- Generating: coffee mug in "Your Prep" ---------- */
+.mug-loader { display: grid; justify-items: center; padding: 8px 0 4px; text-align: center; }
+.mug { display: block; overflow: visible; max-width: 100%; height: auto; }
+.mug-glass { fill: var(--blue-soft); }
+.mug-outline { fill: none; stroke: var(--navy); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.mug-coffee { fill: #6b4226; }
+.mug-crema { fill: #c89b6d; }
+.mug-liquid { transition: transform 0.4s ease; }
+.mug-steam path { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; opacity: 0; transition: opacity 0.6s ease; }
+.mug-steam.on path { opacity: 0.75; animation: steam-rise 1.8s ease-in-out infinite; }
+.mug-steam.on path:nth-child(2) { animation-delay: 0.3s; }
+.mug-steam.on path:nth-child(3) { animation-delay: 0.6s; }
+@keyframes steam-rise { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.mug-percent { margin: 10px 0 0; font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+.mug-step { margin: 2px 0 0; color: var(--ink-2); font-size: 0.9rem; }
+@media (prefers-reduced-motion: reduce) {
+  .mug-liquid { transition: none; }
+  .mug-steam.on path { animation: none; }
+}
+
+/* ---------- Generating: loading bar (thank-you dialog) ---------- */
 .gen-progress { margin-top: 14px; }
 .gen-progress-bar {
   height: 10px;
