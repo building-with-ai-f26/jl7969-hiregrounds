@@ -726,8 +726,17 @@ a.strip-stat:hover { border-color: var(--accent); }
 /* ---------- Generating: coffee mug in "Your Prep" ---------- */
 .mug-loader { display: grid; justify-items: center; padding: 8px 0 4px; text-align: center; }
 .mug { display: block; overflow: visible; max-width: 100%; height: auto; }
-.mug-glass { fill: var(--blue-soft); }
-.mug-outline { fill: none; stroke: var(--navy); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.mug-glass { fill: #f7f9ff; }
+.mug-outline { fill: none; stroke: var(--navy); stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
+.mug-handle { fill: none; stroke: var(--navy); stroke-width: 7; stroke-linecap: round; }
+.mug-handle-inner { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; opacity: 0.55; }
+.mug-rim { stroke: var(--accent); stroke-width: 2; opacity: 0.35; stroke-linecap: round; }
+.mug-saucer { fill: var(--blue-soft); stroke: var(--navy); stroke-width: 4; }
+.mug-pot { fill: var(--navy); }
+.mug-stream { stroke: #6b4226; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 14 6; animation: pour 0.5s linear infinite; transition: opacity 0.3s ease; }
+.mug-stream.off { opacity: 0; }
+@keyframes pour { to { stroke-dashoffset: -20; } }
+.mug-label { font: 700 26px Lora, Georgia, serif; text-anchor: middle; fill: #f4f0ff; stroke: var(--accent); stroke-width: 1.4px; paint-order: stroke; letter-spacing: 1px; }
 .mug-coffee { fill: #6b4226; }
 .mug-crema { fill: #c89b6d; }
 .mug-liquid { transition: transform 0.4s ease; }
@@ -741,6 +750,7 @@ a.strip-stat:hover { border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .mug-liquid { transition: none; }
   .mug-steam.on path { animation: none; }
+  .mug-stream { animation: none; }
 }
 
 /* ---------- Generating: loading bar (thank-you dialog) ---------- */

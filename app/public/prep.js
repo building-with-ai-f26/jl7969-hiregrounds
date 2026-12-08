@@ -294,7 +294,8 @@ function addCard({ title, tab, text, list, segments, legend, note, noteIsError }
 
 // Claude doesn't report progress, so the fill is an estimate: it eases toward 92% (most runs take
 // 10-35 seconds), names the step it's likely on, and tops off at 100% when the prep arrives.
-const MUG_DEPTH = 92; // inside height of the mug in the drawing, from the rim (y=40) to the bottom (y=132)
+const MUG_DEPTH = 92; // inside height of the cup in the drawing, from the rim (y=78) to the bottom (y=170)
+const MUG_BOTTOM = 170;
 const PROGRESS_STEPS = [
   [0, 'Reading your profile and their background...'],
   [25, 'Finding the real overlap between you...'],
@@ -307,9 +308,12 @@ let progressTimer = null;
 function setProgress(percent) {
   const value = Math.round(percent);
   $('mug-liquid').style.transform = `translateY(${-(MUG_DEPTH * value) / 100}px)`;
+  // The pour reaches down to the coffee's surface and stops once the cup is full.
+  $('mug-stream').setAttribute('y2', String(MUG_BOTTOM - (MUG_DEPTH * value) / 100 + 2));
+  $('mug-stream').classList.toggle('off', value >= 100);
   $('mug-loader').setAttribute('aria-valuenow', String(value));
   $('mug-percent').textContent = `${value}%`;
-  $('mug-steam').classList.toggle('on', value >= 88);
+  $('mug-steam').classList.toggle('on', value >= 100);
   const step = PROGRESS_STEPS.filter(([at]) => value >= at).pop();
   if (step) $('mug-step').textContent = value >= 100 ? 'Your prep is ready.' : step[1];
 }

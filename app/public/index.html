@@ -151,22 +151,34 @@
         <h2 class="panel-title">Your Prep</h2>
       </div>
       <div class="mug-loader" id="mug-loader" role="progressbar" aria-label="Brewing your prep" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <svg class="mug" viewBox="0 0 160 150" width="250" height="234" aria-hidden="true">
-          <defs><clipPath id="mug-inside"><path d="M34 40 H114 V110 A22 22 0 0 1 92 132 H56 A22 22 0 0 1 34 110 Z"/></clipPath></defs>
+        <svg class="mug" viewBox="0 0 200 200" width="260" height="260" aria-hidden="true">
+          <defs><clipPath id="mug-inside"><path d="M44 78 H156 C156 124 147 158 124 170 H76 C53 158 44 124 44 78 Z"/></clipPath></defs>
+          <!-- Coffee pot spout pouring in from above -->
+          <path class="mug-pot" d="M56 0 H104 C112 0 114 6 110 12 L104 22 C102 26 98 27 96 24 L90 14 H56 Z"/>
+          <line class="mug-stream" id="mug-stream" x1="98" y1="24" x2="98" y2="172"/>
+          <!-- Steam once it's full -->
           <g class="mug-steam" id="mug-steam">
-            <path d="M58 30 c-6 -6 6 -10 0 -18"/>
-            <path d="M74 30 c-6 -6 6 -10 0 -18"/>
-            <path d="M90 30 c-6 -6 6 -10 0 -18"/>
+            <path d="M80 66 c-7 -7 7 -12 0 -21"/>
+            <path d="M100 66 c-7 -7 7 -12 0 -21"/>
+            <path d="M120 66 c-7 -7 7 -12 0 -21"/>
           </g>
-          <path d="M34 40 H114 V110 A22 22 0 0 1 92 132 H56 A22 22 0 0 1 34 110 Z" class="mug-glass"/>
+          <!-- Saucer -->
+          <ellipse class="mug-saucer" cx="100" cy="176" rx="74" ry="10"/>
+          <!-- Cup body, coffee inside, outline -->
+          <path d="M44 78 H156 C156 124 147 158 124 170 H76 C53 158 44 124 44 78 Z" class="mug-glass"/>
           <g clip-path="url(#mug-inside)">
             <g class="mug-liquid" id="mug-liquid">
-              <rect x="28" y="132" width="92" height="5" class="mug-crema"/>
-              <rect x="28" y="136" width="92" height="100" class="mug-coffee"/>
+              <rect x="36" y="170" width="128" height="6" class="mug-crema"/>
+              <rect x="36" y="175" width="128" height="110" class="mug-coffee"/>
             </g>
           </g>
-          <path d="M34 40 H114 V110 A22 22 0 0 1 92 132 H56 A22 22 0 0 1 34 110 Z" class="mug-outline"/>
-          <path d="M114 58 H124 A16 16 0 0 1 124 90 H114" class="mug-outline"/>
+          <path d="M44 78 H156 C156 124 147 158 124 170 H76 C53 158 44 124 44 78 Z" class="mug-outline"/>
+          <!-- Curved handle -->
+          <path class="mug-handle" d="M155 92 C182 88 190 112 176 128 C168 138 156 142 146 144"/>
+          <path class="mug-handle-inner" d="M156 104 C170 102 174 116 166 124 C162 129 156 131 150 132"/>
+          <!-- Rim highlight and HG mark -->
+          <path class="mug-rim" d="M50 84 H150"/>
+          <text class="mug-label" x="100" y="136">HG</text>
         </svg>
         <p class="mug-percent" id="mug-percent">0%</p>
         <p class="mug-step" id="mug-step" aria-live="polite">Reading your profile and their background...</p>
