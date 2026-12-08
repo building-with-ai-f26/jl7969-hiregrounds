@@ -178,26 +178,13 @@
       <p>
         <strong>Current Status:</strong> Build 5: shipped and live on Render, with thank-you emails, follow-up reminders, and a tested 26-second rollback (<a href="#eval">scorecard below</a>)<br />
         <strong>Live app:</strong> <a href="https://jl7969-hiregrounds.onrender.com" onclick="window.posthog && posthog.capture('clicked_open_live_app')">jl7969-hiregrounds.onrender.com</a> (works on phones; on the free plan, the first visit after a quiet period can take up to a minute to wake up)<br />
-        <strong>Demo:</strong> Set up my profile once on its own page, then on the prep page choose my resume for this chat, add the contact and their LinkedIn PDF, pick a tone, and generate prep with a real Claude call. Save people in the Chat tracker, where follow-up dates fill in automatically, and draft a thank-you email after each chat. The screenshots below are from earlier local runs with fictional sample data.
+        <strong>Demo:</strong> Set up my profile once on its own page, then on the prep page choose my resume for this chat, add the contact and their LinkedIn PDF, pick a tone, and generate prep with a real Claude call. Save people in the Chat tracker, where follow-up dates fill in automatically, and draft a thank-you email after each chat. The video above shows the current design; the <a href="#original-design">original design</a> is further down the page.
       </p>
       <h3>2-Minute Video</h3>
       <div id="video" style="position: relative; padding-bottom: 56.25%; height: 0; margin: 8px 0 8px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;">
         <iframe src="https://www.loom.com/embed/86df4a1b1d80498090b5fce7250bea2a" title="Hire Grounds 2-minute demo" frameborder="0" allow="fullscreen" allowfullscreen loading="lazy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
       </div>
       <p class="meta">The problem, a complete run of the live app, and the test and analytics evidence. <a href="https://www.loom.com/share/86df4a1b1d80498090b5fce7250bea2a" onclick="window.posthog && posthog.capture('clicked_demo_video')">Open the video on Loom</a>.</p>
-      <figure style="margin: 16px 0;">
-        <img src="assets/hire-grounds-prep-input.jpg" alt="Hire Grounds prep page with my resume for this chat selected, the contact's details, their LinkedIn URL with an Open button, and text from their LinkedIn PDF" width="820" height="1180" style="display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px;" />
-        <figcaption class="meta">Step 1: on the prep page, choose which of my saved resumes to use for this chat, enter the contact, and add their LinkedIn URL and PDF (fictional sample data).</figcaption>
-      </figure>
-      <figure style="margin: 16px 0;">
-        <img src="assets/hire-grounds-b2-output.jpg" alt="Hire Grounds output: an overlap check, a 116-word outreach email, and five tailored questions for a sample contact" width="820" height="1180" style="display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px;" />
-        <figcaption class="meta">Step 2: output from a real Claude Opus 5.5 run on Nov 14 (26 seconds, about $0.05), using a fictional sample student and contact.</figcaption>
-      </figure>
-      <figure style="margin: 16px 0;">
-        <img src="assets/hire-grounds-tone-intros.jpg" alt="Hire Grounds 1- and 2-minute intros in a warm but concise tone, with phrases added for tone highlighted in amber" width="820" height="1180" style="display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px;" />
-        <figcaption class="meta">Step 3: intros in a "warm but concise" tone from a real Claude Opus 5.5 run on Nov 15 (fictional sample data). Amber highlights mark phrases added for tone or flow, not facts from my inputs.</figcaption>
-      </figure>
-      <p class="meta">Earlier screenshots: <a href="assets/hire-grounds-b2-input.jpg">Build 2 input</a>, <a href="assets/hire-grounds-output.jpg">Build 1 output</a>, and <a href="assets/hire-grounds-input.jpg">Build 1 input</a>.</p>
     </section>
 
     <!-- BUILD 4 EVAL (Track A) -->
@@ -461,6 +448,25 @@
           <figcaption class="meta">PostHog session replay of the outside tester's run on the live app (12 minutes 52 seconds). Every typed field and generated text is masked, so the replay shows the flow, not the content.</figcaption>
         </figure>
       </div>
+    </section>
+
+    <!-- ORIGINAL DESIGN (Builds 1-3) -->
+    <section id="original-design">
+      <h2>Original Design (Builds 1–3)</h2>
+      <p class="meta">How Hire Grounds looked before the Build 4 redesign (navy and purple colors, a 3-step form, results in tabs, and the Chat Tracker's thank-you emails). All screenshots use fictional sample data.</p>
+      <figure style="margin: 16px 0;">
+        <img src="assets/hire-grounds-prep-input.jpg" alt="Hire Grounds prep page with my resume for this chat selected, the contact's details, their LinkedIn URL with an Open button, and text from their LinkedIn PDF" width="820" height="1180" style="display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px;" />
+        <figcaption class="meta">Step 1: on the prep page, choose which of my saved resumes to use for this chat, enter the contact, and add their LinkedIn URL and PDF (fictional sample data).</figcaption>
+      </figure>
+      <figure style="margin: 16px 0;">
+        <img src="assets/hire-grounds-b2-output.jpg" alt="Hire Grounds output: an overlap check, a 116-word outreach email, and five tailored questions for a sample contact" width="820" height="1180" style="display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px;" />
+        <figcaption class="meta">Step 2: output from a real Claude Opus 5.5 run on Nov 14 (26 seconds, about $0.05), using a fictional sample student and contact.</figcaption>
+      </figure>
+      <figure style="margin: 16px 0;">
+        <img src="assets/hire-grounds-tone-intros.jpg" alt="Hire Grounds 1- and 2-minute intros in a warm but concise tone, with phrases added for tone highlighted in amber" width="820" height="1180" style="display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px;" />
+        <figcaption class="meta">Step 3: intros in a "warm but concise" tone from a real Claude Opus 5.5 run on Nov 15 (fictional sample data). Amber highlights mark phrases added for tone or flow, not facts from my inputs.</figcaption>
+      </figure>
+      <p class="meta">Earlier still: <a href="assets/hire-grounds-b2-input.jpg">Build 2 input</a>, <a href="assets/hire-grounds-output.jpg">Build 1 output</a>, and <a href="assets/hire-grounds-input.jpg">Build 1 input</a>.</p>
     </section>
 
     <p class="meta"><strong>Privacy note for visitors and testers:</strong> this page and the Hire Grounds app use PostHog analytics to record visits, including pageviews, clicks, and session replays, so I can see how people use the product and improve it. In the app, all typed text and generated content are masked in recordings.</p>
