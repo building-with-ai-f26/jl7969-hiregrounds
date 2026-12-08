@@ -732,15 +732,6 @@ a.strip-stat:hover { border-color: var(--accent); }
 .mug-handle-inner { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; opacity: 0.55; }
 .mug-rim { stroke: var(--accent); stroke-width: 2; opacity: 0.35; stroke-linecap: round; }
 .mug-saucer { fill: var(--blue-soft); stroke: var(--navy); stroke-width: 4; }
-.teapot-body, .teapot-spout, .teapot-lid { fill: var(--navy); }
-.teapot-handle { fill: none; stroke: var(--navy); stroke-width: 6; stroke-linecap: round; }
-.teapot-band { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
-.teapot-knob { fill: var(--accent); }
-.mug-stream { transition: opacity 0.3s ease; }
-.mug-stream.off { opacity: 0; }
-.stream-body { stroke: #a9c8f5; stroke-width: 6; stroke-linecap: round; opacity: 0.95; }
-.stream-shine { stroke: #ffffff; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 10 14; opacity: 0.9; animation: pour 0.7s linear infinite; }
-@keyframes pour { to { stroke-dashoffset: -24; } }
 .mug-label { font: 700 26px Lora, Georgia, serif; text-anchor: middle; fill: #f4f0ff; stroke: var(--accent); stroke-width: 1.4px; paint-order: stroke; letter-spacing: 1px; }
 .mug-coffee { fill: url(#mug-fill); }
 .mug-crema { fill: #c4b0fa; }
@@ -755,7 +746,6 @@ a.strip-stat:hover { border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .mug-liquid { transition: none; }
   .mug-steam.on path { animation: none; }
-  .stream-shine { animation: none; }
 }
 
 /* ---------- Generating: loading bar (thank-you dialog) ---------- */

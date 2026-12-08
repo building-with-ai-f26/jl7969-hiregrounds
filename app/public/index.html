@@ -151,7 +151,7 @@
         <h2 class="panel-title">Your Prep</h2>
       </div>
       <div class="mug-loader" id="mug-loader" role="progressbar" aria-label="Brewing your prep" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <svg class="mug" viewBox="0 0 200 200" width="260" height="260" aria-hidden="true">
+        <svg class="mug" viewBox="0 36 200 156" width="260" height="203" aria-hidden="true">
           <defs>
             <linearGradient id="mug-fill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#8b5cf6"/>
@@ -159,15 +159,6 @@
             </linearGradient>
             <clipPath id="mug-inside"><path d="M44 78 H156 C156 124 147 158 124 170 H76 C53 158 44 124 44 78 Z"/></clipPath>
           </defs>
-          <!-- Teapot tilted over the cup -->
-          <g class="teapot" transform="translate(58 26) rotate(22)">
-            <path class="teapot-handle" d="M-24 -6 C-40 -8 -40 14 -22 12"/>
-            <path class="teapot-spout" d="M20 2 C30 0 36 -4 44 -10 L46 -6 C40 2 32 8 22 10 Z"/>
-            <ellipse class="teapot-body" cx="0" cy="2" rx="27" ry="17"/>
-            <path class="teapot-band" d="M-25 6 Q0 12 25 6"/>
-            <path class="teapot-lid" d="M-12 -14 Q0 -21 12 -14 Z"/>
-            <circle class="teapot-knob" cx="0" cy="-20" r="3.5"/>
-          </g>
           <!-- Steam once it's full -->
           <g class="mug-steam" id="mug-steam">
             <path d="M80 66 c-7 -7 7 -12 0 -21"/>
@@ -178,11 +169,6 @@
           <ellipse class="mug-saucer" cx="100" cy="176" rx="74" ry="10"/>
           <!-- Cup body, coffee inside, outline -->
           <path d="M44 78 H156 C156 124 147 158 124 170 H76 C53 158 44 124 44 78 Z" class="mug-glass"/>
-          <!-- A clear, continuous stream; a faint highlight slides down it to show it flowing -->
-          <g class="mug-stream" id="mug-stream">
-            <line class="pour-line stream-body" x1="101" y1="38" x2="101" y2="172"/>
-            <line class="pour-line stream-shine" x1="101" y1="38" x2="101" y2="172"/>
-          </g>
           <g clip-path="url(#mug-inside)">
             <g class="mug-liquid" id="mug-liquid">
               <rect x="36" y="170" width="128" height="6" class="mug-crema"/>
